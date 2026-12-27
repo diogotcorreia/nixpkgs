@@ -23,10 +23,10 @@ utils:
             pattern: pnpmDeps
             inside:
               any:
-              - kind: attrpath
-                inside:
-                  kind: binding
-              - kind: inherited_attrs
+                - kind: attrpath
+                  inside:
+                    kind: binding
+                - kind: inherited_attrs
   is-pnpm-drv-param:
     inside:
       any:
@@ -64,12 +64,12 @@ rule:
       pattern: pnpmDeps
       inside:
         any:
-        - kind: attrpath
-          inside:
-            kind: binding
-        - kind: inherited_attrs
-fix:
-  mitmCache
+          - kind: attrpath
+            inside:
+              kind: binding
+          - kind: inherited_attrs
+          - kind: formal
+fix: mitmCache
 ---
 id: rename_fetchPnpmDeps
 language: Nix
@@ -79,23 +79,22 @@ rule:
       pattern: fetchPnpmDeps
       inside:
         any:
-        - kind: variable_expression
-          inside:
-            kind: apply_expression
-        - kind: formal
-          inside:
-            kind: formals
-fix:
-  fetchPnpmCache
+          - kind: variable_expression
+            inside:
+              kind: apply_expression
+          - kind: formal
+            inside:
+              kind: formals
+fix: fetchPnpmCache
 ---
 id: delete_unneeded_attrs
 language: Nix
 rule:
   inside:
-        stopBy:
-          kind: apply_expression
-        kind: apply_expression
-        pattern: 'fetchPnpmDeps $$$'
+    stopBy:
+      kind: apply_expression
+    kind: apply_expression
+    pattern: 'fetchPnpmDeps $$$'
   any:
     - pattern:
         context: '{ inherit ($A) pnpm; }'
@@ -123,16 +122,16 @@ rule:
           pattern: fetcherVersion
 fix:
   template: ''
-  expandEnd: { pattern: '= $' }
+  expandEnd: {pattern: '= $'}
 ---
 id: clear_hash
 language: Nix
 rule:
   inside:
-        stopBy:
-          kind: apply_expression
-        kind: apply_expression
-        pattern: 'fetchPnpmDeps $$$'
+    stopBy:
+      kind: apply_expression
+    kind: apply_expression
+    pattern: 'fetchPnpmDeps $$$'
   any:
     - kind: binding
       has:
@@ -150,17 +149,24 @@ rule:
       pattern: pnpmConfigHook
       inside:
         any:
-        - kind: variable_expression
-          inside:
-            kind: list_expression
+          - kind: variable_expression
+            inside:
+              kind: list_expression
+              inside:
+                stopBy: end
+                kind: binding
+                has:
+                  stopBy: end
+                  kind: identifier
+                  pattern: nativeBuildInputs
+          - kind: variable_expression
             inside:
               kind: binding
               has:
                 stopBy: end
                 kind: identifier
-                pattern: nativeBuildInputs
-        - kind: formal
-          inside:
-            kind: formals
-fix:
-  pnpmCacheConfigHook
+                pattern: npmConfigHook
+          - kind: formal
+            inside:
+              kind: formals
+fix: pnpmCacheConfigHook
