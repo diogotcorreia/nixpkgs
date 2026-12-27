@@ -22,6 +22,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
     hash = "sha256-jl+wgLr2KdxZ5bkRR41SfYQTHIqOd9AkihZpa+5FEbM=";
   };
 
+  patches = [ ./0001-support-fetchpnpmcache.patch ];
+
   build-system = [ python3Packages.hatchling ];
 
   dependencies = [ python3Packages.ast-grep-py ];

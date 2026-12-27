@@ -1,0 +1,108 @@
+id: rename_pnpmDeps
+language: Nix
+rule:
+  any:
+    - kind: identifier
+      pattern: pnpmDeps
+      inside:
+        any:
+        - kind: attrpath
+          inside:
+            kind: binding
+        - kind: inherited_attrs
+fix:
+  mitmCache
+---
+id: rename_fetchPnpmDeps
+language: Nix
+rule:
+  any:
+    - kind: identifier
+      pattern: fetchPnpmDeps
+      inside:
+        any:
+        - kind: variable_expression
+          inside:
+            kind: apply_expression
+        - kind: formal
+          inside:
+            kind: formals
+fix:
+  fetchPnpmCache
+---
+id: delete_unneeded_attrs
+language: Nix
+rule:
+  inside:
+        stopBy:
+          kind: apply_expression
+        kind: apply_expression
+        pattern: 'fetchPnpmDeps $$$'
+  any:
+    - pattern:
+        context: '{ inherit ($A) pnpm; }'
+        selector: inherit_from
+        strictness: ast
+    - pattern:
+        context: '{ inherit pnpm; }'
+        selector: inherit
+        strictness: ast
+    - kind: identifier
+      pattern: pnpm
+      inside:
+        kind: inherited_attrs
+    - kind: binding
+      has:
+        kind: attrpath
+        has:
+          kind: identifier
+          pattern: pnpm
+    - kind: binding
+      has:
+        kind: attrpath
+        has:
+          kind: identifier
+          pattern: fetcherVersion
+fix:
+  template: ''
+  expandEnd: { pattern: '= $' }
+---
+id: clear_hash
+language: Nix
+rule:
+  inside:
+        stopBy:
+          kind: apply_expression
+        kind: apply_expression
+        pattern: 'fetchPnpmDeps $$$'
+  any:
+    - kind: binding
+      has:
+        kind: attrpath
+        has:
+          kind: identifier
+          pattern: hash
+fix: 'hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";'
+---
+id: rename_pnpmConfigHook
+language: Nix
+rule:
+  any:
+    - kind: identifier
+      pattern: pnpmConfigHook
+      inside:
+        any:
+        - kind: variable_expression
+          inside:
+            kind: list_expression
+            inside:
+              kind: binding
+              has:
+                stopBy: end
+                kind: identifier
+                pattern: nativeBuildInputs
+        - kind: formal
+          inside:
+            kind: formals
+fix:
+  pnpmCacheConfigHook

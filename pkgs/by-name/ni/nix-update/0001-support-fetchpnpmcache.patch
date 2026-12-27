@@ -1,0 +1,47 @@
+diff --git a/nix_update/dependency_hashes.py b/nix_update/dependency_hashes.py
+index f27d664..369a62b 100644
+--- a/nix_update/dependency_hashes.py
++++ b/nix_update/dependency_hashes.py
+@@ -222,6 +222,7 @@ def update_dependency_hashes(
+         "composer_deps_old": partial(update_hash_with_prefetch, "composerRepository"),
+         "npm_deps": update_npm_deps,
+         "pnpm_deps": partial(update_hash_with_prefetch, "pnpmDeps"),
++        "pnpm_mitm_deps": partial(update_hash_with_prefetch, "mitmCache"),
+         "yarn_deps": partial(update_hash_with_prefetch, "yarnOfflineCache"),
+         "yarn_deps_old": partial(update_hash_with_prefetch, "offlineCache"),
+         "maven_deps": partial(update_hash_with_prefetch, "fetchedMavenDeps"),
+@@ -243,8 +244,8 @@ def update_dependency_hashes(
+         update_nuget_deps(opts)
+
+     # Handle gradle mitm cache separately since it's a boolean
+-    if package.has_gradle_mitm_cache:
+-        update_gradle_mitm_cache(opts)
++    # if package.has_gradle_mitm_cache:
++    #     update_gradle_mitm_cache(opts)
+
+     # Handle custom deps
+     if package.custom_deps:
+diff --git a/nix_update/eval.nix b/nix_update/eval.nix
+index e064fdc..9c0f561 100644
+--- a/nix_update/eval.nix
++++ b/nix_update/eval.nix
+@@ -151,6 +151,7 @@ in
+   custom_deps = customHashes;
+   npm_deps = pkg.npmDeps.outputHash or null;
+   pnpm_deps = pkg.pnpmDeps.outputHash or null;
++  pnpm_mitm_deps = pkg.mitmCache.outputHash or null;
+   yarn_deps = pkg.yarnOfflineCache.outputHash or null;
+   yarn_deps_old = pkg.offlineCache.outputHash or null;
+   yarn_berry_missing_hashes_path =
+diff --git a/nix_update/eval.py b/nix_update/eval.py
+index e7d9ebc..5eb4e7f 100644
+--- a/nix_update/eval.py
++++ b/nix_update/eval.py
+@@ -62,6 +62,7 @@ class Package:
+     cargo_vendor_deps: str | None
+     npm_deps: str | None
+     pnpm_deps: str | None
++    pnpm_mitm_deps: str | None
+     yarn_deps: str | None
+     yarn_deps_old: str | None
+     yarn_berry_missing_hashes_path: str | None
