@@ -11,8 +11,8 @@
   makeWrapper,
   moreutils,
   nodejs,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpm_10,
 
   _7zz,
@@ -23,6 +23,8 @@
 stdenv.mkDerivation (finalAttrs: {
   pname = "voicevox";
   version = "0.25.2";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "VOICEVOX";
@@ -49,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
     jq "del(.packageManager) | .version = \"$version\"" package.json | sponge package.json
   '';
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
@@ -58,8 +60,6 @@ stdenv.mkDerivation (finalAttrs: {
       postPatch
       ;
 
-    pnpm = pnpm_10;
-
     # let's just be safe and add these explicitly to nativeBuildInputs
     # even though the fetcher already uses them in its implementation
     nativeBuildInputs = [
@@ -67,8 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
       moreutils
     ];
 
-    fetcherVersion = 3;
-    hash = "sha256-0Z/C4x4ZDPC+3o5i6KJgFqmAhHk9CUhoPB9+6yyLtdE=";
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
@@ -77,7 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper
     moreutils
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_10
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [

@@ -3,8 +3,8 @@
   stdenv,
   fetchFromGitHub,
   nodejs,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpm_10,
   npmHooks,
   versionCheckHook,
@@ -17,6 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "mcporter";
   version = "0.15.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "openclaw";
     repo = "mcporter";
@@ -24,16 +26,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ilTScTb1vE5V4Qzh4aLa3bPGbv/khx1abvZs1rNvDsM=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    fetcherVersion = 3;
-    hash = "sha256-9sY8rfXf/y+XI8Jl+zIN0B3tq7FxBhYcejKx1yMcKj4=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
     npmHooks.npmInstallHook
   ];

@@ -3,8 +3,8 @@
   stdenv,
   nodejs,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   fetchFromGitHub,
   callPackage,
   nix-update-script,
@@ -12,6 +12,8 @@
 stdenv.mkDerivation (finalAttrs: {
   pname = "autoprefixer";
   version = "10.7.1";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "postcss";
@@ -22,15 +24,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_10
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_10;
-    fetcherVersion = 4;
-    hash = "sha256-vsP8erQZcoJAeaNEIhQDCJvRckG5zgT7LSlFpN0O0Ow=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   installPhase = ''

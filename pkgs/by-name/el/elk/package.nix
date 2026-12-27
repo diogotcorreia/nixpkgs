@@ -4,8 +4,8 @@
   lib,
   nodejs,
   pnpm_11,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   stdenvNoCC,
   pnpmBuildHook,
   makeWrapper,
@@ -41,19 +41,19 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     nodejs
     pnpmBuildHook
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
     makeWrapper
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       ;
-    fetcherVersion = 4;
-    hash = "sha256-a8BKOdUiX0N615LjQetmpVv8Cyfu81NVEOu6fKJngE0=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   env.NUXT_TELEMETRY_DISABLED = "1";

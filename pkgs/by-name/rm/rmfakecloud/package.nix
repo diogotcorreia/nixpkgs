@@ -4,8 +4,8 @@
   buildGoModule,
   enableWebui ? true,
   pnpm_11,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   nodejs,
   nixosTests,
 }:
@@ -25,7 +25,7 @@ buildGoModule rec {
   # if using webUI build it
   # use env because of https://github.com/NixOS/nixpkgs/issues/358844
   env.pnpmRoot = "ui";
-  env.pnpmDeps = fetchPnpmDeps {
+  env.mitmCache = fetchPnpmCache {
     inherit
       pname
       version
@@ -33,9 +33,8 @@ buildGoModule rec {
       ;
     sourceRoot = "${src.name}/ui";
     pnpmLock = "${src}/ui/pnpm-lock.yaml";
-    pnpm = pnpm_11;
-    fetcherVersion = 4;
-    hash = "sha256-UQT6uYusDw7Hd+1URrSQkyorajih6oF0LSMpPZy9K1w=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
   preBuild = lib.optionalString enableWebui ''
     # using sass-embedded fails at executing node_modules/sass-embedded-linux-x64/dart-sass/src/dart
@@ -48,7 +47,7 @@ buildGoModule rec {
   '';
   nativeBuildInputs = lib.optionals enableWebui [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_11
   ];
 

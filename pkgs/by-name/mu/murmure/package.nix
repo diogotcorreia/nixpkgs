@@ -4,7 +4,7 @@
   fetchzip,
   rustPlatform,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
 
   # patches
   libayatana-appindicator,
@@ -14,7 +14,7 @@
   nodejs,
   pkg-config,
   pnpm_11,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
 
   # buildInputs
   atk,
@@ -66,15 +66,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
         "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1" \
   '';
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       ;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-ixBGVKYAk1FYcAayvKKJMT5v3JLjSK17ds0mrBEj850=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   cargoRoot = "src-tauri";
@@ -89,7 +88,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     nodejs
     pkg-config
     pnpm
-    pnpmConfigHook
+    pnpmCacheConfigHook
   ];
 
   buildInputs = [

@@ -2,12 +2,12 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   makeWrapper,
   nodejs,
   pnpm_12,
   pnpmBuildHook,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   replaceVars,
   testers,
   typescript_5,
@@ -18,6 +18,8 @@
 stdenv.mkDerivation (finalAttrs: {
   pname = "typescript-language-server";
   version = "6.1.0";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "typescript-language-server";
@@ -32,11 +34,10 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_12;
-    fetcherVersion = 5;
-    hash = "sha256-kRIlCQLO8GDeuoxNrmYSHi+jJjCXFz9MXrErPdp8Ekg=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
@@ -44,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
     nodejs
     pnpm_12
     pnpmBuildHook
-    pnpmConfigHook
+    pnpmCacheConfigHook
   ];
 
   installPhase = ''

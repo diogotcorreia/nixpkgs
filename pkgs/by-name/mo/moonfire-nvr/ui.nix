@@ -2,9 +2,9 @@
   stdenv,
   moonfire-nvr,
   nodejs,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   pnpm_10,
-  fetchPnpmDeps,
+  fetchPnpmCache,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -15,16 +15,16 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_10
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_10;
+
     sourceRoot = "${finalAttrs.src.name}/ui";
-    fetcherVersion = 4;
-    hash = "sha256-U/SHOVlx0kj1hfl09KcPg3CQZX9HZE5SghVEThWL1RA=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   buildPhase = ''

@@ -8,8 +8,8 @@
   nodejs,
   libgudev,
   systemdLibs,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   openssl,
   zstd,
   nix-update-script,
@@ -42,16 +42,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-hwQJnhWgPqQ3ZudCsEEuWoygYDcUKXgWz15dHZ+vR6Q=";
   cargoRoot = "src-tauri";
 
-  pnpmDeps = fetchPnpmDeps {
-    fetcherVersion = 3;
+  mitmCache = fetchPnpmCache {
+
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    hash = "sha256-DwDXfbwgt/OSNOQbzCBlathX9QDnbEsXZLsgB67LOEk=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     cargo-tauri.hook
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
     nodejs
     pkg-config
@@ -77,7 +77,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildAndTestSubdir = finalAttrs.cargoRoot;
 
   passthru = {
-    inherit (finalAttrs) pnpmDeps;
+    inherit (finalAttrs) mitmCache;
     updateScript = nix-update-script { };
   };
 

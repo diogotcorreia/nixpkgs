@@ -2,8 +2,8 @@
   buildPythonPackage,
   fetchFromGitHub,
   nodejs,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpm_11,
   pyprojectVersionPatchHook,
   setuptools,
@@ -24,16 +24,15 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-f4g7f7Dk2GF90W/pGIO/HYxLyUCVLkTCICYoh6F+e0M=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname src;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-L1cPOKkucTILtRseBemQ23VlUu4L+IKbgmgUKJDphF0=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pyprojectVersionPatchHook
     pnpm
   ];

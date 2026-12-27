@@ -2,8 +2,8 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpm_10,
   nodejs,
   electron_44,
@@ -23,6 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "legcord";
   version = "1.3.1";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "Legcord";
     repo = "Legcord";
@@ -31,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_10
     nodejs
     # we use a script wrapper here for environment variable expansion at runtime
@@ -50,11 +52,10 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.getLib stdenv.cc.cc)
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_10;
-    fetcherVersion = 4;
-    hash = "sha256-o5Ycy2QHY7GefXDBxvg1J1h4if6yp2+DdGNa5yX4EQQ=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   preBuild = ''
@@ -150,7 +151,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   passthru = {
-    inherit (finalAttrs) pnpmDeps;
+    inherit (finalAttrs) mitmCache;
     updateScript = nix-update-script { };
   };
 

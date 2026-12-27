@@ -6,8 +6,8 @@
   makeWrapper,
   gdal,
   geos,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpm_11,
   nodejs,
   postgresql,
@@ -73,7 +73,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
   nativeBuildInputs = [
     makeWrapper
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
   ];
 
@@ -129,14 +129,14 @@ python.pkgs.buildPythonApplication (finalAttrs: {
     websockets
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       ;
-    fetcherVersion = 4;
-    hash = "sha256-+ywpcwF4H2s6s+ls71S+sy6l3gikz62haXCBuI4z+f4=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   postBuild = ''

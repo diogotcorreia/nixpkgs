@@ -3,13 +3,13 @@
   stdenv,
   rustPlatform,
   buildPackages,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   cacert,
   aws-lc,
   makeBinaryWrapper,
   nodejs,
   pnpm_10,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   pkg-config,
   python3,
   sqlite,
@@ -139,20 +139,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   # The web console, embedded into the binary by the default web-ui feature.
   pnpmRoot = "mesh/crates/mesh-llm-ui";
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
     sourceRoot = "${finalAttrs.src.name}/${finalAttrs.pnpmRoot}";
     # The console's package.json pins pnpm 10 (`packageManager`).
-    pnpm = pnpm_10;
-    fetcherVersion = 4;
-    hash = "sha256-ZnBIXTOaG++AE6br+ZQqtDo1FSgUrzbti5Z5O/fh7D0=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     makeBinaryWrapper
     nodejs
     pnpm_10
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pkg-config
   ];
 

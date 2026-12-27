@@ -5,8 +5,8 @@
   makeWrapper,
   nodejs,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   testers,
   nix-update-script,
 }:
@@ -17,6 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "zenn-cli";
   version = "0.5.4";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "zenn-dev";
     repo = "zenn-editor";
@@ -26,23 +28,22 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_10
     makeWrapper
   ];
 
   pnpmWorkspaces = [ "zenn-cli..." ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       pnpmWorkspaces
       ;
-    pnpm = pnpm_10;
-    fetcherVersion = 3;
-    hash = "sha256-EObQPLRq911rc9zNUpU7za+Vl6Y/3VE3KPcJ4UII0Y4=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   preBuild = ''

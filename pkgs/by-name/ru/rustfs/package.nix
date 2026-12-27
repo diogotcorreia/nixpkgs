@@ -2,9 +2,9 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   pnpm_11,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   nodejs,
   rustPlatform,
   pkg-config,
@@ -32,17 +32,16 @@ let
       hash = "sha256-BmQls4tLMCSp4MGQCA8QHNbMk7uh6aRIbAkrS8jpbls=";
     };
 
-    pnpmDeps = fetchPnpmDeps {
+    mitmCache = fetchPnpmCache {
       inherit (finalAttrs) pname version src;
-      inherit pnpm;
-      fetcherVersion = 4;
-      hash = "sha256-/WajWiWPIfSPx23eV0gDcnaxs9MOZtJ5HbQh697tCRY=";
+
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     };
 
     nativeBuildInputs = [
       nodejs
       pnpm
-      pnpmConfigHook
+      pnpmCacheConfigHook
     ];
 
     buildPhase = ''

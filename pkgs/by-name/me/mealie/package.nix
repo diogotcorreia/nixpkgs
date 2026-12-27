@@ -9,8 +9,8 @@
 
   # frontend
   pnpm_12,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   dart-sass,
   nodejs,
   stdenv,
@@ -38,18 +38,18 @@ let
     nativeBuildInputs = [
       nodejs
       pnpm
-      pnpmConfigHook
+      pnpmCacheConfigHook
       writableTmpDirAsHomeHook
       dart-sass
     ];
 
-    pnpmDeps = fetchPnpmDeps {
+    mitmCache = fetchPnpmCache {
       pname = "mealie-frontend";
-      inherit pnpm;
+
       inherit (finalAttrs) version src;
       sourceRoot = "${finalAttrs.src.name}/frontend";
-      fetcherVersion = 5;
-      hash = "sha256-GMmqBccGFvHU5R5DR8N4HXputG1oQLsQzULrT/uRoak=";
+
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     };
 
     env = {

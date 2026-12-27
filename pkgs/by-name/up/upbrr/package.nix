@@ -7,8 +7,8 @@
   nix-update-script,
   nodejs-slim_24,
   pnpm_11,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpmBuildHook,
   ffmpeg-headless,
   makeBinaryWrapper,
@@ -66,22 +66,22 @@ buildGo127Module (finalAttrs: {
 
       nativeBuildInputs = [
         nodejs-slim_24
-        pnpmConfigHook
+        pnpmCacheConfigHook
         pnpmBuildHook
         pnpm
       ];
 
       sourceRoot = "${finalAttrs.src.name}/webui";
 
-      pnpmDeps = fetchPnpmDeps {
-        inherit pnpm;
+      mitmCache = fetchPnpmCache {
+
         inherit (finalAttrs')
           pname
           src
           sourceRoot
           ;
-        fetcherVersion = 4;
-        hash = "sha256-qg037caGM7oav40r14tNTPic8lqJy09RBkR51DUjj/c=";
+
+        hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
       };
 
       pnpmBuildScript = "build:bundle";

@@ -2,8 +2,8 @@
   lib,
   stdenv,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   nodejs,
   fetchFromGitHub,
   nix-update-script,
@@ -19,6 +19,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "moonlight";
   version = "2026.10.1";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "moonlight-mod";
     repo = "moonlight";
@@ -28,15 +30,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    fetcherVersion = 3;
-    hash = "sha256-g1wlpbUlGwE3Chrry89gJX2+3+jY/jyXYwiAWAfoHlA=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   env = {

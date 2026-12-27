@@ -20,8 +20,8 @@
   webkitgtk_4_1,
   wrapGAppsHook3,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   nodejs,
   makeDesktopItem,
   copyDesktopItems,
@@ -39,19 +39,19 @@ let
     pname = "firezone-gui-client-frontend";
     inherit version src;
 
-    pnpmDeps = fetchPnpmDeps {
+    mitmCache = fetchPnpmCache {
       inherit pname version;
-      pnpm = pnpm_10;
+
       src = "${src}/rust/gui-client";
-      fetcherVersion = 4;
-      hash = "sha256-770+06rpf/P9hOFLgEWc0/BKjIxHyCWB2E3tqdEskAA=";
+
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     };
     pnpmRoot = "rust/gui-client";
 
     env.GITHUB_SHA = version;
 
     nativeBuildInputs = [
-      pnpmConfigHook
+      pnpmCacheConfigHook
       pnpm_10
       nodejs
     ];

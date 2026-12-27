@@ -4,8 +4,8 @@
   fetchFromGitHub,
   pnpm_11,
   pnpmBuildHook,
-  pnpmConfigHook,
-  fetchPnpmDeps,
+  pnpmCacheConfigHook,
+  fetchPnpmCache,
   nodejs,
   makeBinaryWrapper,
   nix-update-script,
@@ -20,6 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "katex";
   version = "0.19.1";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "katex";
     repo = "katex";
@@ -27,18 +29,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Pp+2YTmIZX39Qiu0bLKAxhFiybnwkHP5qJMACISg6tA=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-BkjPCX8W1HEIJmluXRmIPTYmkx55OlNvH52KiJuyi9w=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     makeBinaryWrapper
     nodejs
     pnpm
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpmBuildHook
   ];
 

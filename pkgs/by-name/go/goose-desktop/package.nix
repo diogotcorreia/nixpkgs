@@ -1,8 +1,8 @@
 {
   lib,
   stdenv,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   nodejs_24,
   pnpm_10,
   electron_43,
@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
     pnpm config set --json supportedArchitectures '{"os":["linux"],"cpu":["x64"],"libc":["glibc"]}'
   '';
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       prePnpmInstall
@@ -63,9 +63,8 @@ stdenv.mkDerivation (finalAttrs: {
       pnpmInstallFlags
       pnpmWorkspaces
       ;
-    inherit pnpm;
-    fetcherVersion = 3;
-    hash = "sha256-S2dKhUPfXcxqP79OMbgLw7vEutDSxp0K0eC3MX3fcZA=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   strictDeps = true;
@@ -80,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper
     nodejs
     pnpm
-    pnpmConfigHook
+    pnpmCacheConfigHook
     python3
     zip
   ];

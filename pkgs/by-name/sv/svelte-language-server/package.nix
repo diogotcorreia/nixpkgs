@@ -2,8 +2,8 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpm_10,
   nodejs,
   makeBinaryWrapper,
@@ -16,6 +16,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "svelte-language-server";
   version = "0.18.8";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "sveltejs";
     repo = "language-tools";
@@ -25,21 +27,20 @@ stdenv.mkDerivation (finalAttrs: {
 
   pnpmWorkspaces = [ "svelte-language-server..." ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       pnpmWorkspaces
       ;
-    inherit pnpm;
-    fetcherVersion = 3;
-    hash = "sha256-/sEHGim4bSlg77qUeOFAPbTjH88gncTXuMcJBABLwdM=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
     makeBinaryWrapper
   ];

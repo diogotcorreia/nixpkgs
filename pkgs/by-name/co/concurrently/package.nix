@@ -5,14 +5,16 @@
   makeWrapper,
   nodejs,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   versionCheckHook,
   nix-update-script,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "concurrently";
   version = "9.2.1";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "open-cli-tools";
@@ -21,21 +23,20 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-PKbrYgQ6D0vxMSxx+aHBo09NJZh5YYfb9Fx9L5Ue8vM=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       ;
-    pnpm = pnpm_10;
-    fetcherVersion = 3;
-    hash = "sha256-UVsmOneTICl3Ybmv7ebebkXmr1qwNh17dPhL0qlPgyg=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     makeWrapper
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_10
   ];
 

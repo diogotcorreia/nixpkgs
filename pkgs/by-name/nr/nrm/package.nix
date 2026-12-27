@@ -3,8 +3,8 @@
   stdenv,
   fetchFromGitHub,
   nodejs,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpm_10,
   makeBinaryWrapper,
   nix-update-script,
@@ -16,6 +16,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "nrm";
   version = "2.1.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "pana";
     repo = "nrm";
@@ -25,16 +27,15 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
     makeBinaryWrapper
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    fetcherVersion = 3;
-    hash = "sha256-DvhUXkh9Ijuik9uWzPOtM1idSNSaJxDiRHWpUMepf3U=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   buildPhase = ''

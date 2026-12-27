@@ -3,8 +3,8 @@
   stdenv,
   fetchFromGitHub,
   pnpm_12,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   nodejs,
   electron_44,
   rustPlatform,
@@ -47,16 +47,15 @@ stdenv.mkDerivation (finalAttrs: {
     '';
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       prePatch
       ;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-2DjY+TM99LU6/FVYdeyo1gRoikc7AW50EHqo5Ij1UU4=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
@@ -69,7 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
     nodejs
     rustPlatform.cargoSetupHook

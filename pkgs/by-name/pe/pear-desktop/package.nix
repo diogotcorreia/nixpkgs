@@ -9,14 +9,16 @@
   copyDesktopItems,
   nodejs,
   pnpm_12,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   makeDesktopItem,
   nix-update-script,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "pear-desktop";
   version = "3.12.1";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "pear-devs";
@@ -30,23 +32,22 @@ stdenv.mkDerivation (finalAttrs: {
     ./fix-mpris-desktop-entry.patch
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       patches
       ;
-    pnpm = pnpm_12;
-    fetcherVersion = 5;
-    hash = "sha256-UbwYXliu7RFJhlo3tHbxFv4Co6MsM44Ha6ynkd0U4Lw=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     makeWrapper
     python3
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_12
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ actool ]

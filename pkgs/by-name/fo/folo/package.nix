@@ -8,8 +8,8 @@
   makeWrapper,
   nodejs,
   pnpm_12,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   stdenv,
 }:
 stdenv.mkDerivation (finalAttrs: {
@@ -26,22 +26,21 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_12
     makeWrapper
     imagemagick
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       pnpmInstallFlags
       ;
-    pnpm = pnpm_12;
-    fetcherVersion = 5;
-    hash = "sha256-x2YZ9vEl1n1p9BeN7vfCuWaviLN5NmD1ooAcqKSt6lg=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   __structuredAttrs = true;

@@ -4,12 +4,12 @@
   bubblewrap,
   curl,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   makeBinaryWrapper,
   nodejs_24,
   pnpm_11,
   pnpmBuildHook,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   runCommand,
   nix-update-script,
   testers,
@@ -50,16 +50,15 @@ stdenv.mkDerivation (finalAttrs: {
     ./expose-internals-profile-resolution.patch
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_11;
-    fetcherVersion = 4;
-    hash = "sha256-oevol6kvPwPsUuzVAzCaDhCf92OFB+hgJVa/0a/0GBg=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs_24
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpmBuildHook
     pnpm_11
     makeBinaryWrapper

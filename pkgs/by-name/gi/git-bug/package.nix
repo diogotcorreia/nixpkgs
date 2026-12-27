@@ -6,9 +6,9 @@
   gitMinimal,
   installShellFiles,
   pnpm_10,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   pnpmBuildHook,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   nodejs,
   buildPackages,
 }:
@@ -32,23 +32,22 @@ buildGoModule (finalAttrs: {
     inherit (finalAttrs) version src;
     pname = "${finalAttrs.pname}-webui";
 
-    pnpmDeps = fetchPnpmDeps {
+    mitmCache = fetchPnpmCache {
       inherit (finalAttrs)
         pname
         version
         src
         ;
-      inherit pnpm;
 
       sourceRoot = "${finalAttrs.src.name}/webui";
-      fetcherVersion = 4;
-      hash = "sha256-2pOmDj19c55/fYWns1uKxp0guVJ7yrGhc0h5ehaii+E=";
+
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     };
 
     nativeBuildInputs = [
       pnpm
       nodejs
-      pnpmConfigHook
+      pnpmCacheConfigHook
       pnpmBuildHook
     ];
 

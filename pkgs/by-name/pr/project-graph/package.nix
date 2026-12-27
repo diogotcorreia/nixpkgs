@@ -3,7 +3,7 @@
   stdenv,
   rustPlatform,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   pnpm_10,
   nodejs_24,
   cargo-tauri,
@@ -12,7 +12,7 @@
   webkitgtk_4_1,
   glib-networking,
   wrapGAppsHook4,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   jq,
   versionCheckHook,
   nix-update-script,
@@ -37,11 +37,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-RFYDFZ3NKr/7OxwgApexGnxR8ZQn09DFYNzhnqVYEzE=";
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_10;
-    fetcherVersion = 3;
-    hash = "sha256-6s5mv6hcpZUz/N5QNqUC8NamGT/B5Wv7DfY4Jte9jiQ=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
@@ -66,7 +65,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeBuildInputs = [
     cargo-tauri.hook
-    pnpmConfigHook
+    pnpmCacheConfigHook
     nodejs_24
     pnpm_10
     pkg-config

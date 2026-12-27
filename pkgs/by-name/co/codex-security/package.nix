@@ -3,10 +3,10 @@
   stdenv,
   fetchFromGitHub,
   fetchurl,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   pnpm_11,
   nodejs,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   makeWrapper,
   autoPatchelfHook,
   git,
@@ -48,22 +48,21 @@ stdenv.mkDerivation (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/sdk/typescript";
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       sourceRoot
       ;
-    pnpm = pnpm_11;
-    fetcherVersion = 4;
-    hash = "sha256-lHsFNQjdoR7q97vXjXC02cKRdjRVspkkfSdjzrw2Yxk=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs
     pnpm_11
-    pnpmConfigHook
+    pnpmCacheConfigHook
     makeWrapper
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];

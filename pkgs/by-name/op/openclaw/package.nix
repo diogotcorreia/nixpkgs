@@ -3,8 +3,8 @@
   stdenvNoCC,
   buildPackages,
   fetchFromGitHub,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpm_11,
   nodejs-slim_24,
   makeWrapper,
@@ -29,14 +29,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   pnpmDepsHash = "sha256-wOuGt0xrVC5MUJ2xn4erfkkl20TsMqIsjuLAMOSMAes=";
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    fetcherVersion = 4;
+
     # Fetch-only: hardlink instead of upstream's clone-or-copy, which copies every
     # platform's packages and needs >18G of scratch space. Store output is unchanged.
     pnpmInstallFlags = [ "--package-import-method=hardlink" ];
-    hash = finalAttrs.pnpmDepsHash;
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   buildInputs = [ rolldown ];
@@ -46,7 +45,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   env.OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB = "8192";
 
   nativeBuildInputs = [
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
     nodejs-slim_24
     makeWrapper

@@ -2,9 +2,9 @@
   lib,
   fetchFromGitHub,
   rustPlatform,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   pnpm_11,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   nodejs,
   aws-lc,
   openssl,
@@ -30,18 +30,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-vdz6NcRXT9LdT80FrH8ZxkVPc4sx3qWmzNJzd6+QyKM=";
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
+
     sourceRoot = "${finalAttrs.src.name}/web";
-    fetcherVersion = 4;
-    hash = "sha256-gXl9w2jmK1eYgV8MjTCEKLbO4bGwJUBYzFSkfMMM99I=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
   pnpmRoot = "web";
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
     pkg-config
   ];

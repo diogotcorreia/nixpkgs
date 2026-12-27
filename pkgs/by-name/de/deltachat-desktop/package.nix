@@ -9,8 +9,8 @@
   nodejs,
   pkg-config,
   pnpm_11,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   python3,
   rustPlatform,
   stdenv,
@@ -48,11 +48,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-WHNQuG6soNyp9OD15KWwQRdeoGQZsOQrYASAS7EVZyE=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_11;
-    fetcherVersion = 4;
-    hash = "sha256-hWv0PnU/4qM3/u1XkCSNHu77+pgIOkx9L/f9U8e5Ugw=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   strictDeps = true;
@@ -62,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper
     nodejs
     pkg-config
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_11
     python3
   ]

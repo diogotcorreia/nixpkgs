@@ -1,11 +1,11 @@
 {
   lib,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   nix-update-script,
   nodejs,
   pnpm_10,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   pkg-config,
   rustPlatform,
   sqlite,
@@ -24,12 +24,12 @@ rustPlatform.buildRustPackage (
       inherit (finalAttrs) version src;
 
       sourceRoot = "${finalAttrs.src.name}/ui";
-      pnpmDeps = finalAttrs.pnpmDeps;
+      mitmCache = finalAttrs.pnpmDeps;
 
       nativeBuildInputs = [
         nodejs
         pnpm
-        pnpmConfigHook
+        pnpmCacheConfigHook
       ];
 
       buildPhase = ''
@@ -70,12 +70,12 @@ rustPlatform.buildRustPackage (
       hash = finalAttrs.cargoHash;
     };
 
-    pnpmDeps = fetchPnpmDeps {
+    mitmCache = fetchPnpmCache {
       inherit (finalAttrs) pname version src;
-      inherit pnpm;
+
       sourceRoot = "${finalAttrs.src.name}/ui";
-      fetcherVersion = 3;
-      hash = "sha256-9BlYgqms+apXzsvHROJVoPn1Rf4cc4AS/LarLTvvRSk=";
+
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     };
 
     nativeBuildInputs = [ pkg-config ];

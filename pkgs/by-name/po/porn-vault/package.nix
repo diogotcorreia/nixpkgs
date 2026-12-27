@@ -3,8 +3,8 @@
   rustPlatform,
   lib,
   pnpm_11,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   stdenv,
   nodejs_26,
   nodejs-slim_26,
@@ -33,21 +33,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-7juoF4I/OD8NRwBvKAnAwberJQ4RZqBh+rbtIjff90I=";
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
     prePatch = ''
       cd app
     '';
-    pnpm = pnpm';
-    fetcherVersion = 4;
-    hash = "sha256-M1Vg5WYSO2aM7aObvNLt1n1pqOzh/78QmHxsCI5IX44=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     pkg-config
     openssl
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm'
     makeWrapper
   ];

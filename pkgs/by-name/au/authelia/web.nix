@@ -1,8 +1,8 @@
 {
   stdenv,
   nodejs,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpm_12,
   fetchFromGitHub,
 }:
@@ -25,20 +25,20 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       sourceRoot
       ;
-    inherit pnpm; # This may be different than pkgs.pnpm
-    fetcherVersion = 4;
-    hash = pnpmDepsHash;
+    # This may be different than pkgs.pnpm
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   postPatch = ''

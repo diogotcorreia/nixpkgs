@@ -3,8 +3,8 @@
   buildNpmPackage,
   fetchFromGitHub,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   nix-update-script,
 }:
 let
@@ -22,15 +22,14 @@ buildNpmPackage (finalAttrs: {
   };
 
   npmDeps = null;
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    fetcherVersion = 3;
-    hash = "sha256-x0y2r5YtLYkYT/XZtWG7Rr8al4cUCM6wjqfkPnNe3aI=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [ pnpm ];
-  npmConfigHook = pnpmConfigHook;
+  npmConfigHook = pnpmCacheConfigHook;
 
   postPatch = ''
     substituteInPlace vite.config.ts \

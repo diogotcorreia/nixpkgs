@@ -2,8 +2,8 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpm_11,
   nodejs,
   makeBinaryWrapper,
@@ -16,6 +16,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "sql-formatter";
   version = "15.10.1";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "sql-formatter-org";
     repo = "sql-formatter";
@@ -23,20 +25,19 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-gPGZ+SM/caGYyOyPevkCaGF76cnOHmN6s/zT9ONbOBo=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       src
       version
       ;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-XVgAOdV3F3j6V1f2gxGFxMUALdEvClmFDbN6FYP0kiw=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
     makeBinaryWrapper
   ];

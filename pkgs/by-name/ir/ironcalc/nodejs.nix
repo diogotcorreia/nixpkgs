@@ -1,8 +1,8 @@
 {
   stdenv,
   pnpm,
-  pnpmConfigHook,
-  fetchPnpmDeps,
+  pnpmCacheConfigHook,
+  fetchPnpmCache,
   rustPlatform,
   pkg-config,
   ironcalc,
@@ -23,11 +23,11 @@ stdenv.mkDerivation {
   strictDeps = true;
   __structuredAttrs = true;
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (ironcalc) src;
     pname = "ironcalc-nodejs";
-    hash = "sha256-qs+oGYjuCzLttjEQmWD4SLdSbWy+G7MCGSWre0m43oA=";
-    fetcherVersion = 5;
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+
     preInstall = ''
       cd bindings/nodejs
     '';
@@ -48,7 +48,7 @@ stdenv.mkDerivation {
     nodejs
     cargo
     rustc
-    pnpmConfigHook
+    pnpmCacheConfigHook
     rustPlatform.cargoSetupHook
     rustPlatform.cargoCheckHook
     writableTmpDirAsHomeHook

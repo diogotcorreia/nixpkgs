@@ -5,8 +5,8 @@
   installShellFiles,
   nix-update-script,
   stdenv,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpm_10,
   nodejs,
 }:
@@ -27,15 +27,14 @@ buildGoModule (finalAttrs: {
     inherit (finalAttrs) version;
     src = finalAttrs.src + "/ui";
 
-    pnpmDeps = fetchPnpmDeps {
+    mitmCache = fetchPnpmCache {
       inherit (uiAttrs) pname version src;
-      pnpm = pnpm_10;
-      fetcherVersion = 4;
-      hash = "sha256-hJg+wMbQLn/IdY+c5TfLeZ6PsoVYpMD2WKRKd+ZjGDg=";
+
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     };
 
     nativeBuildInputs = [
-      pnpmConfigHook
+      pnpmCacheConfigHook
       pnpm_10
       nodejs
     ];

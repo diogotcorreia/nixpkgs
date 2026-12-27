@@ -2,10 +2,10 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   makeWrapper,
   matrix-sdk-crypto-nodejs,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   cargo,
   pnpm_11,
   rustPlatform,
@@ -25,6 +25,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "matrix-hookshot";
   version = "7.7.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "matrix-org";
     repo = "matrix-hookshot";
@@ -32,11 +34,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-vi7/Xrta3PhhZ93u5ESFA4a6YdHRxJb2eQaH5BYVANs=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-OxKOAQ+PrL7Nwf7WLhQ4eF0d7FuMRaArh5WU+UTa68A=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
@@ -51,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     rustPlatform.cargoSetupHook
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
     pkg-config
     cargo

@@ -6,14 +6,16 @@
   gnutar,
   gnused,
   pnpm,
-  pnpmConfigHook,
-  fetchPnpmDeps,
+  pnpmCacheConfigHook,
+  fetchPnpmCache,
   versionCheckHook,
   nix-update-script,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "gitbeaker-cli";
   version = "44.1.10";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "jdalrymple";
@@ -22,17 +24,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-V4jXhJlkyAHNqWWZHU/SuTRTuQyil52u/QTF7Pz9CGQ=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    fetcherVersion = 5;
-    hash = "sha256-UuZ38Bw7wjbEwDrPCnoVBvI6sidJePJmKG80PVMmBCo=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs
     pnpm
-    pnpmConfigHook
+    pnpmCacheConfigHook
     gnutar
     gnused
   ];

@@ -10,8 +10,8 @@
   openssl,
   pkg-config,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   protobuf,
   rustPlatform,
   stdenv,
@@ -45,17 +45,17 @@ rustPlatform.buildRustPackage rec {
   '';
 
   pnpmRoot = "app/main";
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit
       pname
       version
       src
       patches
-      pnpm
+
       ;
     postPatch = "cd ${pnpmRoot}";
-    fetcherVersion = 4;
-    hash = "sha256-uugI9ztwHPYn7WdXfo3XlBxjhVczGnpWvTb3IEMJUqg=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   cargoRoot = "app/main/src-tauri";
@@ -70,7 +70,7 @@ rustPlatform.buildRustPackage rec {
 
     # Setup pnpm
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
 
     protobuf

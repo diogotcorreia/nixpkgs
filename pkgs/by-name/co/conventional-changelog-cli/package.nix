@@ -3,8 +3,8 @@
   stdenv,
   fetchFromGitHub,
   nodejs,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpm_10,
   makeBinaryWrapper,
   versionCheckHook,
@@ -17,6 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "conventional-changelog-cli";
   version = "8.1.3";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "conventional-changelog";
     repo = "conventional-changelog";
@@ -24,16 +26,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-GNXM81WISXHklMb/NkyW5s42CEUGhhMI64zVhyoGs9o=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    fetcherVersion = 3;
-    hash = "sha256-slrfozj1aDT2hQvxD6Uk0h8V3kgB8kJ9SztZKjK1gc8=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
     makeBinaryWrapper
   ];

@@ -4,8 +4,8 @@
   fetchFromGitHub,
   nodejs,
   pnpm_11,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   npmHooks,
   versionCheckHook,
   nix-update-script,
@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "taze";
   version = "21.3.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "antfu-collective";
     repo = "taze";
@@ -21,16 +23,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ZKA1b8r/THz+0+TZ31oT11gq9JryB7yM0KT6zu3umQQ=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_11;
-    fetcherVersion = 4;
-    hash = "sha256-aML7uHmW3JWYkCaZnQV1OnVWiueQZ3ilT9KH6l6vGJA=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_11
     npmHooks.npmInstallHook
   ];

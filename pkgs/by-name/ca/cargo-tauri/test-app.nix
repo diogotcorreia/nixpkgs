@@ -8,8 +8,8 @@
   openssl,
   pkg-config,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   rustPlatform,
   webkitgtk_4_1,
   wrapGAppsHook4,
@@ -25,16 +25,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   inherit (cargo-tauri) cargoDeps;
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       ;
-    pnpm = pnpm_10;
 
-    fetcherVersion = 4;
-    hash = "sha256-5FqNTtf/i9dLeFyrOT9PJss3ON0cCC67Hnj9zHeDXeE=";
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
@@ -42,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     nodejs
     pkg-config
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_10
     rustPlatform.cargoCheckHook
     rustPlatform.cargoSetupHook

@@ -2,9 +2,9 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   pnpm_11,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   pnpmBuildHook,
   nodejs_24,
   nodejs-slim_24,
@@ -45,11 +45,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Wi5GJqMxDBMtn1WBNOiOVwi4aTGJpZiiKQZzhk3vG9w=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    fetcherVersion = 5;
-    hash = "sha256-BGAaxgTS1Z8tt5zuyEfme3SApt3u45GaK9jP5xbtqz0=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   dontUseCmakeConfigure = true;
@@ -61,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
     makeBinaryWrapper
     nodejs_24
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpmBuildHook
     pnpm
     rustPlatform.cargoSetupHook

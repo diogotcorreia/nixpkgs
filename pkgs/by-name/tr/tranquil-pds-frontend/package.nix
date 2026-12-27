@@ -4,8 +4,8 @@
   fetchFromTangled,
   nodejs,
   pnpm_11,
-  pnpmConfigHook,
-  fetchPnpmDeps,
+  pnpmCacheConfigHook,
+  fetchPnpmCache,
 }:
 let
   pnpm = pnpm_11;
@@ -21,16 +21,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   };
   sourceRoot = "${finalAttrs.src.name}/frontend";
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       sourceRoot
       ;
-    inherit pnpm;
-    fetcherVersion = 5;
-    hash = "sha256-/208GoRgQOWAIEMj4aIMgE7uYbh3g2nNXZuyufP7+YQ=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   strictDeps = true;
@@ -39,7 +38,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     pnpm
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
   ];
 
   buildPhase = ''

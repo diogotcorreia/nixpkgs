@@ -5,8 +5,8 @@
   lib,
   nodejs,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   stdenv,
 }:
 let
@@ -24,17 +24,16 @@ let
     pname = "parca-ui";
     src = "${parca-src}/ui";
 
-    pnpmDeps = fetchPnpmDeps {
+    mitmCache = fetchPnpmCache {
       inherit (finalAttrs) pname src version;
-      pnpm = pnpm_10;
-      fetcherVersion = 4;
-      hash = "sha256-1w1kY6anebmXs8Xg4nIx3OeYwWWWF3rfqgdTdMaRSPg=";
+
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     };
 
     nativeBuildInputs = [
       faketty
       nodejs
-      pnpmConfigHook
+      pnpmCacheConfigHook
       pnpm_10
     ];
 

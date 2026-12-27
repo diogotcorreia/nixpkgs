@@ -1,10 +1,10 @@
 {
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   lib,
   nix-update-script,
   nodejs,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   pnpm_11,
   stdenv,
 }:
@@ -29,14 +29,13 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     nodejs
     pnpm
-    pnpmConfigHook
+    pnpmCacheConfigHook
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-ZhtyQsEnIoA9SpyD+oaXFzGSDAfufWnwiL7C8ImLZ7E=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   buildPhase = ''

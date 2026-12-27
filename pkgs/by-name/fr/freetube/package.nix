@@ -2,12 +2,12 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   replaceVars,
   makeDesktopItem,
 
   nodejs,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   pnpmBuildHook,
   pnpm_11,
   makeShellWrapper,
@@ -54,16 +54,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     ./targets.patch
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-7cxg384UNK7hIGlwxwxXpn6z8nERmb62Wb9j7MsOfbE=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpmBuildHook
     pnpm
     makeShellWrapper

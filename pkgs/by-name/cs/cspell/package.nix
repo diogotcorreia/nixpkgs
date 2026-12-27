@@ -3,8 +3,8 @@
   stdenv,
   nodejs,
   pnpm_12,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   fetchFromGitHub,
   gitMinimal,
   nix-update-script,
@@ -12,6 +12,8 @@
 stdenv.mkDerivation (finalAttrs: {
   pname = "cspell";
   version = "10.7.0";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "streetsidesoftware";
@@ -25,21 +27,20 @@ stdenv.mkDerivation (finalAttrs: {
     "@internal/scripts"
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       pnpmWorkspaces
       ;
-    pnpm = pnpm_12;
-    fetcherVersion = 5;
-    hash = "sha256-aC5I9sI4i7Da+eDOCYadGo1C/JJS0gem4d4gZ5GyuAk=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_12
   ];
 

@@ -2,8 +2,8 @@
   lib,
   stdenv,
   fetchFromForgejo,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpmBuildHook,
   pnpm_12,
   nodejs-slim,
@@ -32,11 +32,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-J88f+frvZQB99vqD3DnMjZ+6In4iaTA2F1mB2VFLhSA=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_12;
-    fetcherVersion = 5;
-    hash = "sha256-j901BNA/CR0BGdYZ6P4RaURLhBPir/lC8Y9aNY0PGhU=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
@@ -50,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
     lld
     nodejs-slim
     pnpm_12
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpmBuildHook
     rustPlatform.cargoSetupHook
     cargo

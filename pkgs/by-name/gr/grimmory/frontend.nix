@@ -5,8 +5,8 @@
   stdenv,
   nodejs_24,
   pnpm,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "grimmory-frontend";
@@ -15,22 +15,21 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
   __structuredAttrs = true;
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       pnpmWorkspaces
       ;
-    inherit pnpm;
-    fetcherVersion = 5;
-    hash = "sha256-ADXi/0yxgCb5zziBtA23qX8VfZuirKRIv4jkJiEjEHI=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs_24
     pnpm
-    pnpmConfigHook
+    pnpmCacheConfigHook
   ];
 
   pnpmWorkspaces = [ "grimmory" ];

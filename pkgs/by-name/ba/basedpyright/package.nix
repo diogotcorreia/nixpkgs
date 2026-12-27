@@ -6,8 +6,8 @@
   clang_20,
   nodejs,
   pnpm_11,
-  pnpmConfigHook,
-  fetchPnpmDeps,
+  pnpmCacheConfigHook,
+  fetchPnpmCache,
   makeWrapper,
   docify,
   testers,
@@ -24,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "basedpyright";
   version = "1.40.2";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "detachhead";
     repo = "basedpyright";
@@ -38,16 +40,15 @@ stdenv.mkDerivation (finalAttrs: {
     "pyright-internal"
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       pnpmWorkspaces
       ;
-    pnpm = pnpm_11;
-    fetcherVersion = 5;
-    hash = "sha256-/81bd9hAeNQweWk8UOTDZHewbCT55Sa2GbYGYYvMR5c=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   strictDeps = true;
@@ -55,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     nodejs
     pnpm_11
-    pnpmConfigHook
+    pnpmCacheConfigHook
     makeWrapper
     docify
     pkg-config

@@ -2,7 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   nix-update-script,
 
   # build
@@ -10,7 +10,7 @@
   dart-sass,
   fd,
   jq,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   pnpm_12,
   which,
 
@@ -40,18 +40,17 @@ stdenv.mkDerivation (finalAttrs: {
     "runner"
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_12;
-    fetcherVersion = 5;
-    hash = "sha256-4GADhDU5MfY7phykV7nylu08injxfw73lr1txdkEG80=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     brotli
     fd
     jq
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_12
     nodejs_24
     which

@@ -2,9 +2,9 @@
   stdenv,
   fetchFromGitHub,
   lib,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   pnpm_10,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   nodejs,
   python3,
   node-gyp,
@@ -26,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "marktext";
   version = "0.19.1";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "marktext";
     repo = "marktext";
@@ -33,13 +35,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-i1CjwRndcDUNpoMUPZ9U2TI/OsSX/WH8zXgEMHy338k=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
-    inherit pnpm;
+  mitmCache = fetchPnpmCache {
+
     inherit (finalAttrs) pname src version;
 
-    fetcherVersion = 4;
     pnpmInstallFlags = [ "--no-frozen-lockfile" ];
-    hash = "sha256-PNFWviNG77Bfs0R08jCUDVQ/1O/1Q82iLWK+2tYLHg0=";
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
@@ -49,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
     node-gyp-build
     nodejs
     pkg-config
-    pnpmConfigHook
+    pnpmCacheConfigHook
   ];
 
   buildInputs = [

@@ -9,8 +9,8 @@
   nodejs,
   pkg-config,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   wrapGAppsHook3,
   wails,
   webkitgtk_4_1,
@@ -43,20 +43,19 @@ let
 
     nativeBuildInputs = [
       nodejs
-      pnpmConfigHook
+      pnpmCacheConfigHook
       pnpm_10
     ];
 
-    pnpmDeps = fetchPnpmDeps {
+    mitmCache = fetchPnpmCache {
       inherit (finalAttrs)
         pname
         version
         src
         sourceRoot
         ;
-      pnpm = pnpm_10;
-      fetcherVersion = 3;
-      hash = "sha256-tZ7qbDt1RjBmFq8VNkGa7x2Y44e91yYVcsIowLLM0YA=";
+
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     };
 
     buildPhase = ''

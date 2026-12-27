@@ -3,8 +3,8 @@
   stdenvNoCC,
   fetchFromGitHub,
   pnpm_12,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   nodejs-slim,
   makeBinaryWrapper,
   shellcheck,
@@ -22,21 +22,20 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   };
 
   pnpmWorkspaces = [ "bash-language-server" ];
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       pnpmWorkspaces
       ;
-    pnpm = pnpm_12;
-    fetcherVersion = 4;
-    hash = "sha256-F5QfvN21SU4mJPZdc+Squ15yqdhvf6bvNueA4aZe06A=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs-slim
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_12
     makeBinaryWrapper
     versionCheckHook

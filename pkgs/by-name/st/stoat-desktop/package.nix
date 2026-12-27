@@ -2,10 +2,10 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   makeDesktopItem,
   darwin,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   makeWrapper,
   removeReferencesTo,
   copyDesktopItems,
@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
   doCheck = true;
 
   nativeBuildInputs = [
-    pnpmConfigHook
+    pnpmCacheConfigHook
     removeReferencesTo
     makeWrapper
     nodejs
@@ -74,15 +74,14 @@ stdenv.mkDerivation (finalAttrs: {
     libicns
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       ;
-    fetcherVersion = 4;
-    pnpm = pnpm_11;
-    hash = "sha256-JbPPQ6flo6v3HNuSwB13OsHhyv8XNTt+kOVec90xjzE=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";

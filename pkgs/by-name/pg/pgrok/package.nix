@@ -5,8 +5,8 @@
   nix-update-script,
   nodejs,
   pnpm_11,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
 }:
 
 buildGoModule (finalAttrs: {
@@ -27,7 +27,7 @@ buildGoModule (finalAttrs: {
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_11
   ];
 
@@ -43,15 +43,14 @@ buildGoModule (finalAttrs: {
       --replace-fail "../cli/internal/web/dist" "../pgrokd/internal/web/dist"
   '';
 
-  env.pnpmDeps = fetchPnpmDeps {
+  env.mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       ;
-    pnpm = pnpm_11;
-    fetcherVersion = 4;
-    hash = "sha256-8CLAtxqNgcVIUw4RKAy6jKlErmkgZYyVYFdrD+jyfAA=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   vendorHash = "sha256-aRQJMUAIVqo3KTiG93inQYAdO07SgVUfAQvKXFYQoMU=";

@@ -2,8 +2,8 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpm_10,
   nodejs-slim_24,
   rustPlatform,
@@ -21,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
   # Default from top-level; .override { version = "..." } replaces this via merge, and src/cargoDeps/pnpmDeps use finalAttrs.version below.
   version = version;
 
+  __structuredAttrs = true;
+
   # To obtain hashes: use `nix store prefetch-file --unpack <url>` for source; set hash = "" and build for cargoDeps/pnpmDeps.
   src = fetchFromGitHub {
     owner = "rolldown";
@@ -34,20 +36,19 @@ stdenv.mkDerivation (finalAttrs: {
     src = finalAttrs.src;
     hash = "sha256-nrs4rnD/8crTiZF/TOVajrx0pWLrAqifOoDYuQWDFuw=";
   };
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     pname = "rolldown";
     version = finalAttrs.version;
     src = finalAttrs.src;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-iQWEi7cJlQyZQdFneedOwEDcmTdRg/RNK+PktanvYig=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   # cmake is only needed for Rust build (mimalloc-sys), not for a top-level configure
   dontUseCmakeConfigure = true;
 
   nativeBuildInputs = [
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
     nodejs-slim_24
     rustPlatform.cargoSetupHook

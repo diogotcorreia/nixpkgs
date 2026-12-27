@@ -9,8 +9,8 @@
   nodejs,
   pkg-config,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
 
   libayatana-appindicator,
   libsoup_3,
@@ -33,11 +33,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-6wN4nZQWrY0J5E+auj17B3iJ/84hzBXYA/bJsX/N5pk=";
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_10;
-    fetcherVersion = 4;
-    hash = "sha256-DkVV5Dz5UV/xMuteSXWgSko3e8t8u1Saq1X1UxaaZFA=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
@@ -46,7 +45,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     moreutils
     nodejs
     pkg-config
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_10
   ];
 

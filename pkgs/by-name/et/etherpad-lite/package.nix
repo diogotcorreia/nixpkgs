@@ -4,8 +4,8 @@
   fetchFromGitHub,
   nix-update-script,
   pnpm_12,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   makeWrapper,
   nodejs,
 }:
@@ -13,6 +13,8 @@
 stdenv.mkDerivation (finalAttrs: {
   pname = "etherpad-lite";
   version = "3.3.25";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "ether";
@@ -28,15 +30,14 @@ stdenv.mkDerivation (finalAttrs: {
     ./dont-fail-on-plugins-json.patch
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_12;
-    fetcherVersion = 5;
-    hash = "sha256-rP0CwaUetRhw6Eel74xlv0c2wDf1wuEFyomPIbMjzxU=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_12
     makeWrapper
   ];

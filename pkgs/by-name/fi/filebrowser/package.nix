@@ -4,8 +4,8 @@
   fetchFromGitHub,
   buildGoModule,
   stdenvNoCC,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpmBuildHook,
   nodejs-slim,
   pnpm_10,
@@ -32,21 +32,20 @@ let
 
     nativeBuildInputs = [
       nodejs-slim
-      pnpmConfigHook
+      pnpmCacheConfigHook
       pnpmBuildHook
       pnpm_10
     ];
 
-    pnpmDeps = fetchPnpmDeps {
+    mitmCache = fetchPnpmCache {
       inherit (finalAttrs)
         pname
         version
         src
         sourceRoot
         ;
-      fetcherVersion = 3;
-      pnpm = pnpm_10;
-      hash = "sha256-XZdHaXnIfjA1wO6KQihj6PwXQ5LEcMrLRe2Md65nQ38=";
+
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     };
 
     installPhase = ''

@@ -4,10 +4,10 @@
   fetchFromGitHub,
   stdenvNoCC,
   nodejs-slim,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   pnpmBuildHook,
   pnpm_11,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   nixosTests,
   nix-update-script,
 }:
@@ -45,17 +45,16 @@ buildGoModule (finalAttrs: {
 
     nativeBuildInputs = [
       nodejs-slim
-      pnpmConfigHook
+      pnpmCacheConfigHook
       pnpmBuildHook
       pnpm_11
     ];
 
-    pnpmDeps = fetchPnpmDeps {
+    mitmCache = fetchPnpmCache {
       inherit (finalAttrs) pname version src;
       sourceRoot = "${finalAttrs.src.name}/frontend";
-      pnpm = pnpm_11;
-      fetcherVersion = 4;
-      hash = "sha256-gRn1hLzNcC7lcWOj6IllBNzhkUS7IzOPzGFc568cb8w=";
+
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     };
 
     pnpmRoot = "frontend";

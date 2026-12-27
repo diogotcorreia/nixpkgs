@@ -3,8 +3,8 @@
   buildGoModule,
   fetchFromGitHub,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   nodejs,
   go,
   git,
@@ -37,12 +37,11 @@ buildGoModule {
     preBuild = "";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit pname version;
     src = "${src}/frontend";
-    pnpm = pnpm_10;
-    fetcherVersion = 3;
-    hash = "sha256-irtyrx4gK2G6eZdscG+yghzgxnjbpAp0sGhkuaPt3/A=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
   pnpmRoot = "../frontend";
 
@@ -60,7 +59,7 @@ buildGoModule {
   '';
 
   nativeBuildInputs = [
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_10
     nodejs
   ];

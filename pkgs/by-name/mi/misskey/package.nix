@@ -6,8 +6,8 @@
   nix-update-script,
   nodejs,
   pnpm_12,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   makeWrapper,
   python3,
   dart-sass,
@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
     makeWrapper
     python3
@@ -45,15 +45,14 @@ stdenv.mkDerivation (finalAttrs: {
     node-gyp # for sharp and re2
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       ;
-    inherit pnpm;
-    fetcherVersion = 5;
-    hash = "sha256-yhU8oPhrT7KREJ/kKp7OgZVDOCogE+Vfkz1IIyNhfEI=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   # config.verify-deps-before-run during build time

@@ -3,8 +3,8 @@
   stdenvNoCC,
   fetchFromGitHub,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   nodejs,
   dart-sass,
   nix-update-script,
@@ -22,21 +22,20 @@ stdenvNoCC.mkDerivation rec {
     hash = "sha256-lbiZEpodsRvTVK+vlg9QGx1w+gxIRZZe4/3MZEm8MLI=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit
       pname
       version
       src
       ;
-    pnpm = pnpm_10;
-    fetcherVersion = 3;
-    hash = "sha256-rojjg4UeZoncEsIQ14pndZBk9nYki8LPkhLyhiGRUD0=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs
     dart-sass
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_10
   ];
 

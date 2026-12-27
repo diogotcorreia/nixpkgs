@@ -13,13 +13,15 @@
   srcOnly,
   removeReferencesTo,
   pnpm_11_27_0,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   versionCheckHook,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "karakeep";
   version = "0.36.0";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "karakeep-app";
@@ -49,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
     python3
     nodejs
     node-gyp
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_11_27_0
   ];
 
@@ -57,16 +59,15 @@ stdenv.mkDerivation (finalAttrs: {
     gnutar
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       patches
       ;
-    pnpm = pnpm_11_27_0;
-    fetcherVersion = 4;
-    hash = "sha256-NdJtw0RoGVlXaxGnpPF09P2H+xhfH1antgmUJz0kzFE=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
   buildPhase = ''
     runHook preBuild

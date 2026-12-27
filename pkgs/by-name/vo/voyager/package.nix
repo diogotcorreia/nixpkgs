@@ -2,8 +2,8 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpm_11,
   nodejs,
   cargo-tauri,
@@ -29,11 +29,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-rQ21TknLAyv/v20908Y0SfD2bndM4AcOGh6hUvhWr18=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_11;
-    fetcherVersion = 4;
-    hash = "sha256-taiuCg8CWJT8/9ZI+1BQUdwXZWo54mJb/fIEMqdkF+I=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   cargoRoot = "src-tauri";
@@ -54,7 +53,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_11
     cargo-tauri.hook
     pkg-config

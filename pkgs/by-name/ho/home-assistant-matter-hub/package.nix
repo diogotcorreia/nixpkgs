@@ -4,8 +4,8 @@
   fetchFromGitHub,
   nodejs,
   pnpm_10,
-  pnpmConfigHook,
-  fetchPnpmDeps,
+  pnpmCacheConfigHook,
+  fetchPnpmCache,
   makeWrapper,
   nix-update-script,
 }:
@@ -28,7 +28,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   # find them.
   pnpmInstallFlags = [ "--shamefully-hoist" ];
   pnpmWorkspaces = [ "home-assistant-matter-hub..." ];
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
@@ -36,9 +36,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       pnpmInstallFlags
       pnpmWorkspaces
       ;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-NSe4jquqpkCs4hYPmgyqpKRO3oiBK69XN4TsdRKNRd4=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   __structuredAttrs = true;
@@ -52,7 +51,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     nodejs
     pnpm
-    pnpmConfigHook
+    pnpmCacheConfigHook
     makeWrapper
   ];
 

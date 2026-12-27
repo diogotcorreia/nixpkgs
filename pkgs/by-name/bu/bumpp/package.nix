@@ -3,8 +3,8 @@
   stdenv,
   fetchFromGitHub,
   nodejs,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpm_10,
   npmHooks,
   versionCheckHook,
@@ -17,6 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "bumpp";
   version = "12.2.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "antfu-collective";
     repo = "bumpp";
@@ -24,16 +26,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-AMi4qMYU1BRfLaoGHAv3VcBxeYc+TNhvWBLH+npwiUU=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    fetcherVersion = 3;
-    hash = "sha256-SQekkSUsVlrtqtqwQrEu6fQc9bQ6j9Wixd3TWcbbYMg=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
     npmHooks.npmInstallHook
   ];

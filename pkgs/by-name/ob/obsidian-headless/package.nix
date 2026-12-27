@@ -6,8 +6,8 @@
   srcOnly,
   node-gyp,
   pnpm_11,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   makeWrapper,
   python3,
   cctools,
@@ -32,21 +32,20 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ue2M9maFyvabGH9qTDOpAJS4OPwCikpAMYm/M/XRGKo=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       ;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-xkQHk86msMBs7FXqJNoKdSzB0IxyqfFf6rBnPom4YxU=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs
     node-gyp
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
     makeWrapper
     python3

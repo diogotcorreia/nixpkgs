@@ -8,9 +8,9 @@
   installShellFiles,
   wails3,
   imagemagick,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   nodejs,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   pnpm_11,
   versionCheckHook,
   netbird-management,
@@ -107,7 +107,7 @@ buildGoModule (finalAttrs: {
   ]
   ++ lib.optionals (componentName == "ui") [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_11
     wails3
     # to convert the icons
@@ -116,7 +116,7 @@ buildGoModule (finalAttrs: {
 
   pnpmRoot = "client/ui/frontend";
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     pname = "netbird";
     inherit (finalAttrs)
       version
@@ -125,9 +125,7 @@ buildGoModule (finalAttrs: {
 
     sourceRoot = "${finalAttrs.src.name}/client/ui/frontend";
 
-    pnpm = pnpm_11;
-    fetcherVersion = 4;
-    hash = "sha256-fcV0AeT1TZRtm/sTqZSYPE88Eh0tS/PHckN8Ef11RjM=";
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   preBuild = lib.optionalString (componentName == "ui") ''

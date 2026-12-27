@@ -2,10 +2,10 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   nodejs,
   pnpm_11,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   callPackage,
   testers,
   runCommand,
@@ -18,6 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "lessc";
   version = "4.9.1";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "less";
     repo = "less.js";
@@ -25,22 +27,21 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-kRhXqmClUyz+W42qXaeBZ2rJXyjZbYl+sxqLGOg5I3Q=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       pnpmWorkspaces
       ;
-    pnpm = pnpm_11;
-    fetcherVersion = 4;
-    hash = "sha256-uV91YMyqWKXmGdx20Z0+rjJKF02vL7vdomY0IzAky9U=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   strictDeps = true;
 
   nativeBuildInputs = [
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_11
     nodejs
   ];

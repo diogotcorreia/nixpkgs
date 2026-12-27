@@ -5,8 +5,8 @@
   nix-update-script,
   nodejs,
   lib,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpm_11,
 }:
 let
@@ -25,17 +25,17 @@ buildGo127Module (finalAttrs: {
   memos-web = stdenvNoCC.mkDerivation (finalWebAttrs: {
     pname = "memos-web";
     inherit (finalAttrs) version src;
-    pnpmDeps = fetchPnpmDeps {
+    mitmCache = fetchPnpmCache {
       inherit (finalWebAttrs) pname version src;
-      inherit pnpm;
+
       sourceRoot = "${finalWebAttrs.src.name}/web";
-      fetcherVersion = 4;
-      hash = "sha256-GkLRGTefn85bZ652/sW4xrBHZ6QsVn/cTBb7UoU8UQQ=";
+
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     };
     pnpmRoot = "web";
     nativeBuildInputs = [
       nodejs
-      pnpmConfigHook
+      pnpmCacheConfigHook
       pnpm
     ];
     buildPhase = ''

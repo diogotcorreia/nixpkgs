@@ -5,10 +5,10 @@
   writableTmpDirAsHomeHook,
 
   # javascript
-  fetchPnpmDeps,
+  fetchPnpmCache,
   nodejs,
   pnpm_10,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
 
   # python
   a2wsgi,
@@ -107,16 +107,16 @@ buildPythonPackage (
       nativeBuildInputs = [
         nodejs
         pnpm_10
-        pnpmConfigHook
+        pnpmCacheConfigHook
       ];
 
-      pnpmDeps = fetchPnpmDeps {
+      mitmCache = fetchPnpmCache {
         pname = "airflow-ui";
         inherit src version;
-        pnpm = pnpm_10;
+
         sourceRoot = uiAttrs.sourceRoot;
-        fetcherVersion = 3;
-        hash = "sha256-+f/AcJSQyvu3YCT6p4wvbNXz/xM0WN8N+MWT7iLlFEk=";
+
+        hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
       };
 
       buildPhase = ''
@@ -140,16 +140,16 @@ buildPythonPackage (
       nativeBuildInputs = [
         nodejs
         pnpm_10
-        pnpmConfigHook
+        pnpmCacheConfigHook
       ];
 
-      pnpmDeps = fetchPnpmDeps {
+      mitmCache = fetchPnpmCache {
         pname = "simple-auth-manager-ui";
         inherit src version;
-        pnpm = pnpm_10;
+
         sourceRoot = simpleUiAttrs.sourceRoot;
-        fetcherVersion = 3;
-        hash = "sha256-jLCTKdBdKQufVWQ1XRzOVN4jVC0YAcP+jnz5R966zUY=";
+
+        hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
       };
 
       buildPhase = ''

@@ -2,9 +2,9 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   pnpm_11,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   nodejs,
   python3,
   pkg-config,
@@ -37,16 +37,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-M0idfjG1QSUmYFJfEVDjVQqlMiITkd9JFKosRWeE2Vg=";
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       patches
       ;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-iEg+1c6/nGZZyBRBsKJMoKp9DoHMhSu6PlPJ9fdS5Jk=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   pnpmRoot = "frontend";
@@ -54,7 +53,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeBuildInputs = [
     pkg-config
     open-policy-agent
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
     nodejs
     (python3.withPackages (ps: [ ps.setuptools ])) # Used by gyp

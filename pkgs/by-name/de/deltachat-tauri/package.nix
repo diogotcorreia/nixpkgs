@@ -3,7 +3,7 @@
   cargo-tauri,
   darwin,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   gst_all_1,
   lib,
   libayatana-appindicator,
@@ -12,7 +12,7 @@
   perl,
   pkg-config,
   pnpm_10,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   python3,
   rustPlatform,
   stdenv,
@@ -38,11 +38,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-Z3uZ+IARmCZbJiIotYjdQRzYZFplRwE3xO0Yb0tLbcE=";
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-IzMl6dZ8r8CH0eELOzHuFYVuzhQTdSS4NvYFOp7jHIs=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
@@ -55,7 +54,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     nodejs
     perl
     pnpm
-    pnpmConfigHook
+    pnpmCacheConfigHook
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     pkg-config

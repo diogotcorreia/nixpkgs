@@ -2,10 +2,10 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   pnpm_12,
   nodejs-slim,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   nix-update-script,
 }:
 let
@@ -14,6 +14,8 @@ in
 stdenv.mkDerivation (finalAttrs: {
   pname = "slidev-cli";
   version = "53.2.1";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "slidevjs";
@@ -31,21 +33,20 @@ stdenv.mkDerivation (finalAttrs: {
 
   pnpmWorkspaces = [ "@slidev/cli..." ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       pnpmWorkspaces
       ;
-    inherit pnpm;
-    fetcherVersion = 5;
-    hash = "sha256-F3VTLmo0fQDWEcvaGdeRamuIUkHauGY/wW7RZ9OAkZE=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs-slim
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
   ];
 

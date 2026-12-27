@@ -2,8 +2,8 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpm_12,
   nodejs,
   jq,
@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   pnpmWorkspaces = [ "vscode-json-languageserver" ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
@@ -49,9 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
       postPatch
       pnpmWorkspaces
       ;
-    inherit pnpm;
-    fetcherVersion = 5;
-    hash = "sha256-T55aoANIV7XRPjsfFRGPcQVRD+NfhVzF5M7NuYuOd2Y=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   __structuredAttrs = true;
@@ -59,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
     jq
     yq

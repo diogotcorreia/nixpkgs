@@ -3,8 +3,8 @@
   stdenvNoCC,
   buildNpmPackage,
   pnpm_11,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   fetchFromGitHub,
   nix-update-script,
   git,
@@ -80,17 +80,16 @@ buildNpmPackage (finalAttrs: {
   };
 
   npmDeps = null;
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       ;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-htHT+sSLayU/Qj7BJJM6+Mq0X9wS1cfGg/r3aBrrbso=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
-  npmConfigHook = pnpmConfigHook;
+  npmConfigHook = pnpmCacheConfigHook;
   dontNpmPrune = true;
 
   env.CI = true;

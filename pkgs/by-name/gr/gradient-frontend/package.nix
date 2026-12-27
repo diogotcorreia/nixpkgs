@@ -1,10 +1,10 @@
 {
   dart-sass,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   gradient,
   nodejs,
   pnpm,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   stdenv,
 }:
 stdenv.mkDerivation (finalAttrs: {
@@ -15,8 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/frontend";
 
-  pnpmDeps = fetchPnpmDeps {
-    inherit pnpm;
+  mitmCache = fetchPnpmCache {
+
     inherit (finalAttrs)
       pname
       version
@@ -24,15 +24,14 @@ stdenv.mkDerivation (finalAttrs: {
       sourceRoot
       ;
 
-    fetcherVersion = 5;
-    hash = "sha256-HDr4HnAHtp/x/K63JixSIQQTKa1vDxYbskFzuoX2c98=";
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     dart-sass
     nodejs
     pnpm
-    pnpmConfigHook
+    pnpmCacheConfigHook
   ];
 
   buildPhase = ''

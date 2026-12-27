@@ -2,8 +2,8 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpm_12,
   python3,
   nodejs,
@@ -125,11 +125,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-tkANSiP2Bf7xsdriozVJDpwsZFN4/dOVepvC56eHtc0=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-/3WGLIX7//c7LgIHhExQ3HUkPdBpR+GViMZ3cqYARqo=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   cargoRoot = "native";
@@ -163,7 +162,7 @@ stdenv.mkDerivation (finalAttrs: {
     extism-js
     nodejs
     pkg-config
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
     python3
     makeWrapper

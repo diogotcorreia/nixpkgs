@@ -4,8 +4,8 @@
   fetchFromGitHub,
 
   pnpm_11,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   nix-update-script,
   nodejs,
 }:
@@ -29,14 +29,13 @@ buildNpmPackage (finalAttrs: {
   ];
 
   npmDeps = null;
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-FF3DaiYyPmdSRxT6iA+In+AeMswt0BUkVqAzTqYQ92Q=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
-  npmConfigHook = pnpmConfigHook;
+  npmConfigHook = pnpmCacheConfigHook;
 
   installPhase = ''
     runHook preInstall

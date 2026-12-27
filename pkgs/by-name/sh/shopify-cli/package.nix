@@ -2,8 +2,8 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpm_10,
   faketty,
   nodejs-slim_26,
@@ -21,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "shopify";
   version = "5.2.2";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "shopify";
     repo = "cli";
@@ -28,17 +30,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-jsP4afl/gd55sPznks2N6lBC896vptbE1QMPf08MONQ=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    fetcherVersion = 3;
-    hash = "sha256-WKshokYUsn9gr2x7GHMgD5LMUpvjFNcy3vua7qbzX9I=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     faketty
     nodejs-slim
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm'
     makeBinaryWrapper
   ];

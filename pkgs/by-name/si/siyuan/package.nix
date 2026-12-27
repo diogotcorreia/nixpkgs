@@ -7,8 +7,8 @@
   pandoc,
   nodejs,
   pnpm_11,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpmBuildHook,
   electron,
   makeWrapper,
@@ -46,6 +46,8 @@ in
 stdenv.mkDerivation (finalAttrs: {
   pname = "siyuan";
   version = "3.8.2";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "siyuan-note";
@@ -96,7 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
     zip
   ]
@@ -109,16 +111,15 @@ stdenv.mkDerivation (finalAttrs: {
     darwin.autoSignDarwinBinariesHook
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       sourceRoot
       ;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-ACWwXIwuiLp/e+1dwlClzAi8ZC6oEQc3ETFK/WvVnGk=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/app";

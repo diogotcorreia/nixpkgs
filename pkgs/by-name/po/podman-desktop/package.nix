@@ -6,8 +6,8 @@
   electron_45,
   nodejs-slim_26,
   pnpm_12,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   darwin,
   nix-update-script,
   _experimental-update-script-combinators,
@@ -29,6 +29,8 @@ in
 stdenv.mkDerivation (finalAttrs: {
   pname = "podman-desktop";
   version = "1.31.0";
+
+  __structuredAttrs = true;
 
   passthru.updateScript = _experimental-update-script-combinators.sequence [
     (nix-update-script { extraArgs = [ "--use-github-releases" ]; })
@@ -71,11 +73,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-JZgVQFdCYgNbv/OHTwa9AmEvUz6AZ0EOgd6grMC3LpQ=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-UuiuRKqI/Xi88SUBe+EwfiUnvU3sv2TsSez/FjfGWh4=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   patches = [
@@ -94,7 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
     nodejs-slim
     nodejs-slim.npm
     pnpm
-    pnpmConfigHook
+    pnpmCacheConfigHook
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     darwin.autoSignDarwinBinariesHook

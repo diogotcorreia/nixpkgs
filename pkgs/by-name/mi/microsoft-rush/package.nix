@@ -1,11 +1,11 @@
 {
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   lib,
   makeWrapper,
   nodejs,
   pnpm_10,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   stdenv,
   testers,
   yq,
@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
       pnpm-lock.yaml > pnpm-workspace.yaml
   '';
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
@@ -60,9 +60,8 @@ stdenv.mkDerivation (finalAttrs: {
       env
       pnpmWorkspaces
       ;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-3zRdVvJQTT7jBaOm4SdM76LmikjaTjVCkZXZK+MFf7A=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   pnpmWorkspaces = [ rushWorkspace ];
@@ -76,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper
     nodejs
     pnpm
-    pnpmConfigHook
+    pnpmCacheConfigHook
   ];
 
   buildPhase = ''

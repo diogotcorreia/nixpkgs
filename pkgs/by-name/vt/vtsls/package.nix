@@ -6,8 +6,8 @@
   gitMinimal,
   gitSetupHook,
   pnpm_11,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   nix-update-script,
   vtsls,
   runCommand,
@@ -18,6 +18,8 @@ in
 stdenv.mkDerivation (finalAttrs: {
   pname = "vtsls";
   version = "0.3.0";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "yioneko";
@@ -32,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
     # patches are applied with git during build
     gitMinimal
     gitSetupHook
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm'
   ];
 
@@ -44,16 +46,15 @@ stdenv.mkDerivation (finalAttrs: {
     "@vtsls/vscode-fuzzy"
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pnpmWorkspaces
       pname
       src
       version
       ;
-    pnpm = pnpm';
-    fetcherVersion = 4;
-    hash = "sha256-jYh79MtcfW/p6twuDM1JDwukSnn2/TJQYvHBlut0QnE=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   # Patches to get submodule sha from file instead of 'git submodule status'

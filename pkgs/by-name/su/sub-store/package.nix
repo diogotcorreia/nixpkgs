@@ -4,8 +4,8 @@
   fetchFromGitHub,
 
   pnpm_11,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   makeBinaryWrapper,
   nix-update-script,
 
@@ -39,7 +39,7 @@ buildNpmPackage (finalAttrs: {
   '';
 
   npmDeps = null;
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
@@ -47,12 +47,11 @@ buildNpmPackage (finalAttrs: {
       sourceRoot
       postPatch
       ;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-oGSuTF2mVg9Cy3wvwYMENlrCdmWzJzvhPgOe9RiQWps=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
-  npmConfigHook = pnpmConfigHook;
+  npmConfigHook = pnpmCacheConfigHook;
   npmBuildScript = "bundle:esbuild";
 
   installPhase = ''

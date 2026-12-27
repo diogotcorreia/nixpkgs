@@ -8,8 +8,8 @@
   buildGoModule,
   nodejs,
   pnpm_11,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   nix-update-script,
 }:
 buildGoModule (finalAttrs: {
@@ -60,21 +60,20 @@ buildGoModule (finalAttrs: {
       inherit (finalAttrs) src version;
       sourceRoot = "${webFinalAttrs.src.name}/web";
 
-      pnpmDeps = fetchPnpmDeps {
+      mitmCache = fetchPnpmCache {
         inherit (webFinalAttrs)
           pname
           version
           src
           sourceRoot
           ;
-        pnpm = pnpm_11;
-        fetcherVersion = 5;
-        hash = "sha256-872qV5y3kz9RQo3xKkYLnryNNZ3T2Mrw44YuXnI1GIw=";
+
+        hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
       };
 
       nativeBuildInputs = [
         nodejs
-        pnpmConfigHook
+        pnpmCacheConfigHook
         pnpm_11
       ];
 

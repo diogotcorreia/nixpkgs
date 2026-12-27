@@ -1,8 +1,8 @@
 {
   stdenvNoCC,
   openbao,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpmBuildHook,
   pnpm_10,
   # https://github.com/openbao/openbao/issues/731
@@ -18,22 +18,21 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   sourceRoot = "${finalAttrs.src.name}/ui";
 
   nativeBuildInputs = [
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpmBuildHook
     pnpm
     nodejs-slim
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       sourceRoot
       ;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-1xGtrzvB1mVh5kKxmANNcj9NJ7mIIEtKyvfunMuiiAM=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   postConfigure = ''

@@ -1,13 +1,13 @@
 {
   buildGoModule,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   lib,
   nix-update-script,
   nixosTests,
   nodejs-slim_24,
   pnpmBuildHook,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   pnpm_11,
   stdenvNoCC,
   versionCheckHook,
@@ -68,19 +68,18 @@ buildGoModule (finalAttrs: {
         nodejs-slim
         pnpm
         pnpmBuildHook
-        pnpmConfigHook
+        pnpmCacheConfigHook
       ];
 
-      pnpmDeps = fetchPnpmDeps {
+      mitmCache = fetchPnpmCache {
         inherit (finalAttrs')
           pname
           version
           src
           sourceRoot
           ;
-        inherit pnpm;
-        fetcherVersion = 5;
-        hash = "sha256-nWeIqNChWgNOcqQx6kKKxTzivhBQKY8ic9fhfrnScFg=";
+
+        hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
       };
 
       installPhase = ''

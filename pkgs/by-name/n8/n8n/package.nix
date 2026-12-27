@@ -5,8 +5,8 @@
   fetchFromGitHub,
   nodejs,
   pnpm_11_27_0,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   python3,
   node-gyp,
   cctools,
@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "n8n";
   version = "2.39.6";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "n8n-io";
     repo = "n8n";
@@ -36,15 +38,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-fmo0xL6IF6J+D5ZamkoBXyZ4Q8s3l5MeBWaXc39OsTU=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_11_27_0;
-    fetcherVersion = 4;
-    hash = "sha256-yL95w+Jd5I5R6r/qNihvAJ4MX2LMyS9ICZzJnLxHR4s=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_11_27_0
     python3 # required to build sqlite3 bindings
     node-gyp # required to build sqlite3 bindings

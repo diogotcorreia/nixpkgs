@@ -3,9 +3,9 @@
   stdenv,
   nodejs,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   electron_43,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   pnpm_10,
   copyDesktopItems,
   makeDesktopItem,
@@ -26,11 +26,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-WcWvMBpJWrQsqvI40YOocS1seEXyiGkXwH9RiTdTVog=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_10;
-    fetcherVersion = 3;
-    hash = "sha256-7Z6TyZ0krE/0okcURf8sVVO//4xxMj/11EZKS0IwNns=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   __structuredAttrs = true;
@@ -41,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     nodejs
     nodejs.python
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_10
     faketty
     makeWrapper

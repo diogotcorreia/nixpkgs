@@ -3,8 +3,8 @@
   fetchFromGitHub,
   lib,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
 }:
 buildNpmPackage (finalAttrs: {
   pname = "serve";
@@ -24,15 +24,14 @@ buildNpmPackage (finalAttrs: {
   '';
 
   npmDeps = null;
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_10;
-    fetcherVersion = 4;
-    hash = "sha256-9gejKf+GqB8BPAQtQSuZsTb6jFro3X1aL1noVfyKTPg=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [ pnpm_10 ];
-  npmConfigHook = pnpmConfigHook;
+  npmConfigHook = pnpmCacheConfigHook;
 
   npmBuildScript = "compile";
   dontNpmBuild = false;

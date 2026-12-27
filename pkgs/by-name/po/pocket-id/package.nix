@@ -5,8 +5,8 @@
   stdenvNoCC,
   nodejs,
   pnpm_12,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpmBuildHook,
   nixosTests,
   nix-update-script,
@@ -69,15 +69,14 @@ buildGoModule (finalAttrs: {
 
     nativeBuildInputs = [
       nodejs
-      pnpmConfigHook
+      pnpmCacheConfigHook
       pnpmBuildHook
       pnpm_12
     ];
-    pnpmDeps = fetchPnpmDeps {
+    mitmCache = fetchPnpmCache {
       inherit (finalAttrs) pname version src;
-      pnpm = pnpm_12;
-      fetcherVersion = 5;
-      hash = "sha256-zfqQ2ZG5qeV6i61FNauwB5k+4OdTkmxm13lPDv256k8=";
+
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     };
 
     env.BUILD_OUTPUT_PATH = "dist";

@@ -5,8 +5,8 @@
   buildNpmPackage,
   fetchFromGitHub,
   pnpm_11,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   makeWrapper,
   electron,
   dbip-asn-lite, # asn.mmdb
@@ -64,11 +64,10 @@ buildNpmPackage (finalAttrs: {
   };
 
   npmDeps = null;
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-hbtfoIrFMa5xwjilv9JSpMEV777Lw/fptnn6Hm46Xr8=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
@@ -76,7 +75,7 @@ buildNpmPackage (finalAttrs: {
     makeWrapper
     copyDesktopItems
   ];
-  npmConfigHook = pnpmConfigHook;
+  npmConfigHook = pnpmCacheConfigHook;
 
   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
 

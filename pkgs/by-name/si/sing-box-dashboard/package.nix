@@ -2,11 +2,11 @@
   lib,
   buildNpmPackage,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
 
   # nativeBuildInputs
   pnpm_11,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
 }:
 let
   pnpm = pnpm_11;
@@ -26,15 +26,14 @@ buildNpmPackage (finalAttrs: {
   };
 
   npmDeps = null;
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-MCld/J2LBtAz2bS00ICjCQN/QPXlLDKwzEGtFwlEl8c=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [ pnpm ];
-  npmConfigHook = pnpmConfigHook;
+  npmConfigHook = pnpmCacheConfigHook;
 
   preBuild = ''
     npm run generate

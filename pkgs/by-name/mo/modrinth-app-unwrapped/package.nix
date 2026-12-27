@@ -15,12 +15,13 @@
   openssl,
   pkg-config,
   pnpm_12,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   replaceVars,
   runCommand,
   rustPlatform,
   sqlite,
+  symlinkJoin,
   turbo,
   webkitgtk_4_1,
   xcbuild,
@@ -84,16 +85,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-m0/zDT4JJwJCHUHOMpRTnH+B2d/ECQua0JdBbSLsZB0=";
 
-  mitmCache = gradle.fetchDeps {
-    inherit (finalAttrs) pname;
-    data = ./deps.json;
-  };
+  mitmCache = symlinkJoin {
+    paths = [
+      (gradle.fetchDeps {
+        inherit (finalAttrs) pname;
+        data = ./deps.json;
+      })
 
-  pnpmDeps = fetchPnpmDeps {
-    inherit pnpm;
-    inherit (finalAttrs) pname version src;
-    fetcherVersion = 5;
-    hash = "sha256-lOcf2KHVeHXY0jVQf/MF+Xfj+7O+UcFNw8IR8rDc0fw=";
+      (fetchPnpmCache {
+
+        inherit (finalAttrs) pname version src;
+
+        hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+      })
+    ];
   };
 
   nativeBuildInputs = [
@@ -104,7 +109,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     nodejs
     pkg-config
     pnpm
-    pnpmConfigHook
+    pnpmCacheConfigHook
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     makeBinaryWrapper

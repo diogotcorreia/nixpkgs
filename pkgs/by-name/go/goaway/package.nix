@@ -2,12 +2,12 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   makeWrapper,
   net-tools,
   nodejs,
   pnpm_10,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   stdenvNoCC,
 }:
 
@@ -27,19 +27,19 @@ let
     pname = "goaway-web";
     inherit version src;
 
-    pnpmDeps = fetchPnpmDeps {
+    mitmCache = fetchPnpmCache {
       inherit (finalAttrs) pname version src;
-      inherit pnpm;
+
       sourceRoot = "${finalAttrs.src.name}/client";
-      fetcherVersion = 3;
-      hash = "sha256-GM86Os1OQaagD61BEIIsqhWJNVPFA9Z5RiYWyHlQlwY=";
+
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     };
 
     pnpmRoot = "client";
 
     nativeBuildInputs = [
       nodejs
-      pnpmConfigHook
+      pnpmCacheConfigHook
       pnpm
     ];
 

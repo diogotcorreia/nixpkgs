@@ -5,9 +5,9 @@
   go,
   buildGoModule,
   nodejs,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   pnpm_11,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   fetchFromGitHub,
   nixosTests,
   enableAWS ? true,
@@ -61,16 +61,15 @@ let
       ./disable-react-app.diff
     ];
 
-    pnpmDeps = fetchPnpmDeps {
+    mitmCache = fetchPnpmCache {
       inherit (finalAssetsAttrs) pname version src;
-      pnpm = pnpm_11;
-      fetcherVersion = 4;
-      hash = "sha256-j6yZAYdsK76am/kwjNle+erlCREWc/K78b0i7RC+N1Y=";
+
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     };
 
     nativeBuildInputs = [
       nodejs
-      pnpmConfigHook
+      pnpmCacheConfigHook
       pnpm_11
     ];
 

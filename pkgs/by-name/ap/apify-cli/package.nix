@@ -4,8 +4,8 @@
   fetchFromGitHub,
   nodejs,
   pnpm_12,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   makeWrapper,
   versionCheckHook,
   nix-update-script,
@@ -27,22 +27,21 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   # The workspace also has the docs website, which the CLI does not need.
   pnpmWorkspaces = [ "apify-cli" ];
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       pnpmWorkspaces
       ;
-    pnpm = pnpm_12;
-    fetcherVersion = 5;
-    hash = "sha256-YFNcRaB8ftCPR5xMICRbr3ekZkeeKI4MJUegSAycKZ4=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs
     pnpm_12
-    pnpmConfigHook
+    pnpmCacheConfigHook
     makeWrapper
   ];
 

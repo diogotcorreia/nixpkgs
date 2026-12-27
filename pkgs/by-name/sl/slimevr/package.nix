@@ -2,10 +2,10 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   replaceVars,
   nodejs,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   pnpm_10,
   electron,
   makeWrapper,
@@ -18,6 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "slimevr";
   version = "21.1.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "SlimeVR";
     repo = "SlimeVR-Server";
@@ -27,12 +29,11 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     pname = "${finalAttrs.pname}-pnpm-deps";
     inherit (finalAttrs) version src;
-    pnpm = pnpm_10;
-    fetcherVersion = 4;
-    hash = "sha256-6BTvNGDOGjF/k+eLk8WK9nmnJ2wonP6xyRXPB4xaveA=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   patches = [
@@ -50,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_10
     makeWrapper
     copyDesktopItems

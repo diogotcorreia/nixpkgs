@@ -1,9 +1,9 @@
 {
   lib,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   nodejs_24,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   pnpm_11,
   python3,
   stdenvNoCC,
@@ -33,18 +33,17 @@ let
     inherit version;
     inherit src;
 
-    pnpmDeps = fetchPnpmDeps {
+    mitmCache = fetchPnpmCache {
       inherit (finalAttrs) src pname version;
-      pnpm = pnpm_11;
-      fetcherVersion = 4;
-      hash = "sha256-lVFVvi/ORiCbYOzuAczUkLyrsUFyo6cfpv6tjaAWBMc=";
+
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
       postPatch = patchNodeEngine;
     };
 
     nativeBuildInputs = [
       nodejs_24
       pnpm_11
-      pnpmConfigHook
+      pnpmCacheConfigHook
     ];
 
     env = {

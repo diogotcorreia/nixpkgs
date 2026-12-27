@@ -1,9 +1,9 @@
 {
   lib,
   stdenv,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   pnpm_12,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   cloudflared,
   procps,
   fetchFromGitHub,
@@ -54,23 +54,23 @@ stdenv.mkDerivation (finalAttrs: {
   # The server does not need Electron or the desktop installers.
   pnpmWorkspaces = [ "!aurral-desktop" ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       pnpmWorkspaces
       ;
-    inherit pnpm;
+
     postPatch = relaxNodeVersion;
-    fetcherVersion = 5;
-    hash = "sha256-ZDtYGIRX2VULi1zzVmgM1/TVpKi/v4UcUMSvjgs/oYE=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs_26
     pnpm
-    pnpmConfigHook
+    pnpmCacheConfigHook
   ];
 
   buildPhase = ''

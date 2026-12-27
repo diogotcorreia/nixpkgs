@@ -2,7 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   cargo,
   cmake,
   makeBinaryWrapper,
@@ -10,7 +10,7 @@
   nodejs-slim_24,
   pnpm_12,
   pnpmBuildHook,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   rustPlatform,
   rustc,
   versionCheckHook,
@@ -43,16 +43,15 @@ stdenv.mkDerivation (finalAttrs: {
 
   pnpmWorkspaces = [ "oxfmt-app" ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       pnpmWorkspaces
       ;
-    inherit pnpm;
-    fetcherVersion = 5;
-    hash = "sha256-aipTMXaWN9viA9g4st1hRkKjcXkAXVLbQMaTONHRq8o=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
@@ -62,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
     nodejs_24
     pnpm
     pnpmBuildHook
-    pnpmConfigHook
+    pnpmCacheConfigHook
     rustPlatform.cargoSetupHook
     rustc
   ];

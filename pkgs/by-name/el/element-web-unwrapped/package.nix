@@ -5,9 +5,9 @@
   jq,
   nodejs,
   jitsi-meet,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   pnpm_12,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   faketty,
 }:
 
@@ -27,6 +27,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "element-web";
   version = "1.12.38";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "element-hq";
     repo = "element-web";
@@ -34,12 +36,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-DHb5ThUo1yUPgeiGvjo1Z6jqDzQ0sJtgzr08o473l0M=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     pname = "element";
     inherit (finalAttrs) version src;
-    inherit pnpm;
-    fetcherVersion = 5;
-    hash = "sha256-b1z7NrRVdyyUsBjPDZevefWqM9E3ftoRogsJCmTMrQE=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
@@ -50,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
     jq
     nodejs
     pnpm
-    pnpmConfigHook
+    pnpmCacheConfigHook
     faketty
   ];
 

@@ -7,8 +7,8 @@
   makeWrapper,
   replaceVars,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   nodejs,
   electron,
   jq,
@@ -24,7 +24,9 @@ let
 
   libsession-util-nodejs = stdenv.mkDerivation (finalAttrs: {
     pname = "libsession-util-nodejs";
-    version = "0.7.5"; # find version in pnpm-lock.yaml
+    version = "0.7.5";
+
+    __structuredAttrs = true; # find version in pnpm-lock.yaml
     src = fetchFromGitHub {
       owner = "session-foundation";
       repo = "libsession-util-nodejs";
@@ -43,7 +45,7 @@ let
     env.LIBSESSION_RUNTIME_VERSION = electron.version;
 
     nativeBuildInputs = [
-      pnpmConfigHook
+      pnpmCacheConfigHook
       pnpm
       nodejs
       cmake
@@ -52,11 +54,10 @@ let
 
     dontUseCmakeConfigure = true;
 
-    pnpmDeps = fetchPnpmDeps {
+    mitmCache = fetchPnpmCache {
       inherit (finalAttrs) pname version src;
-      inherit pnpm;
-      fetcherVersion = 4;
-      hash = "sha256-e5gB/8P/OrgfR4T/xwE2QdUCu+A2sC34qrJoCuPdgdY=";
+
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     };
 
     preBuild = ''
@@ -96,6 +97,8 @@ in
 stdenv.mkDerivation (finalAttrs: {
   pname = "session-desktop";
   version = "1.18.5";
+
+  __structuredAttrs = true;
   src = fetchFromGitHub {
     owner = "session-foundation";
     repo = "session-desktop";
@@ -117,7 +120,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     copyDesktopItems
     makeWrapper
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
     nodejs
     jq
@@ -135,16 +138,15 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   dontUseCmakeConfigure = true;
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       patches
       pname
       src
       version
       ;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-lzuQCWsWYWNmGg+9xPrORbC06ECk7haGHbjlFeUb6Bo=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   buildPhase = ''

@@ -2,8 +2,8 @@
   lib,
   stdenv,
   nodejs,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpm_12,
   fetchFromGitHub,
   buildGo127Module,
@@ -13,8 +13,8 @@
   authelia-web ? callPackage ./web.nix {
     inherit
       nodejs
-      fetchPnpmDeps
-      pnpmConfigHook
+      fetchPnpmCache
+      pnpmCacheConfigHook
       pnpm_12
       fetchFromGitHub
       ;

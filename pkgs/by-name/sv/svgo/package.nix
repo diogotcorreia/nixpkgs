@@ -5,9 +5,9 @@
   nodejs,
   stdenv,
   pnpm_11,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   pnpmBuildHook,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
 }:
 
 let
@@ -17,6 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "svgo";
   version = "4.1.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "svg";
     repo = "svgo";
@@ -24,17 +26,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-fwSuYPv9y16r6fCmxzqynTaq4FdrplNRrNH30tagJgI=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname src version;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-Gu0Pi+WW485VpKU/QAiyUVnsPGpeypXJmVFLBiK1f2o=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs
     pnpm
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpmBuildHook
     makeWrapper
   ];

@@ -4,8 +4,8 @@
   fetchFromGitHub,
   nixosTests,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   nix-update-script,
 }:
 buildNpmPackage (finalAttrs: {
@@ -20,18 +20,17 @@ buildNpmPackage (finalAttrs: {
   };
 
   nativeBuildInputs = [ pnpm_10 ];
-  npmConfigHook = pnpmConfigHook;
+  npmConfigHook = pnpmCacheConfigHook;
   npmDeps = finalAttrs.pnpmDeps;
   dontNpmPrune = true;
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       ;
-    pnpm = pnpm_10;
-    fetcherVersion = 4;
-    hash = "sha256-a1PoQ5pXw1SgyGFRa3+7AOr6vpyGyHxkMU7KQEFlZ04=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   passthru = {

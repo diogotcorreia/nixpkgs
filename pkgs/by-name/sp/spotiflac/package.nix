@@ -2,14 +2,14 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   pnpm_10,
   ffmpeg-headless,
   wails,
   glib-networking,
   gsettings-desktop-schemas,
   gtk3,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   makeDesktopItem,
   copyDesktopItems,
   makeWrapper,
@@ -30,7 +30,7 @@ buildGoModule (finalAttrs: {
 
   nativeBuildInputs = [
     copyDesktopItems
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_10
     wails
     makeWrapper
@@ -50,12 +50,11 @@ buildGoModule (finalAttrs: {
   '';
 
   env = {
-    pnpmDeps = fetchPnpmDeps {
+    mitmCache = fetchPnpmCache {
       inherit (finalAttrs) pname version src;
       sourceRoot = "${finalAttrs.src.name}/frontend";
-      pnpm = pnpm_10;
-      fetcherVersion = 3;
-      hash = "sha256-/E8YZGW4lnOMJGnNwp3Peua/TuWoGy6lij87SLl1jCA=";
+
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     };
     pnpmRoot = "frontend";
   };

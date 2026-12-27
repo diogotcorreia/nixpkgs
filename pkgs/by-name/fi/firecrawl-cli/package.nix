@@ -3,12 +3,12 @@
   stdenvNoCC,
 
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
 
   makeWrapper,
   nodejs,
   pnpm_11,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
 
   nix-update-script,
 }:
@@ -35,17 +35,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     ./default-disable-telemetry.patch
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_11;
-    fetcherVersion = 4;
-    hash = "sha256-keD3uhO0nBODJTN2L3luIhKUK4vTd2fxoEI8d8ihlog=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     makeWrapper
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_11
   ];
 

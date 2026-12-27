@@ -5,14 +5,16 @@
   pnpm_12,
   nodejs_24,
   makeWrapper,
-  pnpmConfigHook,
-  fetchPnpmDeps,
+  pnpmCacheConfigHook,
+  fetchPnpmCache,
   nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "vitejs";
   version = "8.4.2";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "vitejs";
@@ -24,21 +26,20 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     makeWrapper
     nodejs_24
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_12
   ];
 
   pnpmWorkspaces = [ "vite" ];
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       pnpmWorkspaces
       ;
-    pnpm = pnpm_12;
-    fetcherVersion = 5;
-    hash = "sha256-3tM5yIqe6vkyxL8Gj+xceGg8R0N1guBwS8gd1ZJqGpA=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   buildPhase = ''

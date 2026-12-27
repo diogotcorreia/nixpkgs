@@ -4,8 +4,8 @@
   fetchFromGitHub,
   nodejs,
   pnpm_11,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   makeWrapper,
   electron,
   nix-update-script,
@@ -16,6 +16,8 @@
 stdenv.mkDerivation (finalAttrs: {
   pname = "aonsoku";
   version = "0.15.0";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "victoralvesf";
@@ -29,17 +31,16 @@ stdenv.mkDerivation (finalAttrs: {
     ./fix_appid.patch
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_11;
-    fetcherVersion = 4;
-    hash = "sha256-YV3ZpXBSX9EEDUfWmk1aNbwGQI+5zNQ3eoXvNg7k0yQ=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs
     pnpm_11
-    pnpmConfigHook
+    pnpmCacheConfigHook
     makeWrapper
     electron
     copyDesktopItems

@@ -2,13 +2,13 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
 
   # build-time
   makeBinaryWrapper,
   nodejs,
   pnpmBuildHook,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   pnpm_12,
 
   versionCheckHook,
@@ -40,11 +40,10 @@ stdenv.mkDerivation (finalAttrs: {
   __structuredAttrs = true;
   strictDeps = true;
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    fetcherVersion = 5;
-    hash = "sha256-6P2xfcqAiEvvYD0go9JxGYKjg8Ebc7YlMS2i2tre4EI=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
@@ -52,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
     nodejs
     pnpm
     pnpmBuildHook
-    pnpmConfigHook
+    pnpmCacheConfigHook
   ];
 
   buildInputs = [

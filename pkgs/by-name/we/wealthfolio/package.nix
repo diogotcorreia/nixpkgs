@@ -11,8 +11,8 @@
   openssl,
   pkg-config,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   rustPlatform,
   sqlcipher,
   webkitgtk_4_1,
@@ -23,6 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "wealthfolio";
   version = "3.13.1";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "wealthfolio";
     repo = "wealthfolio";
@@ -30,11 +32,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-GqtobbhoBJjvD4UNiY75QlkaLf3HNZzGQqtqsbacOuo=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) src pname version;
-    pnpm = pnpm_10;
-    fetcherVersion = 4;
-    hash = "sha256-2jkFdZ8p5qmDSRB6DWvmuUKV5A4YsH/B/XmFOy289Lk=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   cargoRoot = ".";
@@ -56,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
     moreutils
     nodejs
     pkg-config
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_10
     rustPlatform.cargoSetupHook
     wrapGAppsHook3

@@ -5,13 +5,13 @@
   dart-sass,
   electron_44,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   makeDesktopItem,
   makeWrapper,
   nix-update-script,
   nodejs,
   pnpm_11,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
 }:
 let
   pnpm = pnpm_11;
@@ -21,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "r2modman";
   version = "3.2.21";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "ebkr";
     repo = "r2modmanPlus";
@@ -28,11 +30,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-uWr/t8+Fo0fMIwbUUeZPmY7L1psqTjuf5bk2vnKxSs8=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-xfafdQkOTLHUPeFxKn3fujZrEmK+AJ2TN85eHAvilj8=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   patches = [
@@ -51,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper
     nodejs
     pnpm
-    pnpmConfigHook
+    pnpmCacheConfigHook
   ];
 
   # Required, as the build process won't have network access. Uses the wrapped electron binary instead.

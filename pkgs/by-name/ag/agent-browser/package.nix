@@ -2,11 +2,11 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   rustPlatform,
   nodejs,
   pnpm_11,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   coreutils,
   darwin,
   geist-font,
@@ -84,18 +84,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
       nativeBuildInputs = [
         nodejs
         pnpm
-        pnpmConfigHook
+        pnpmCacheConfigHook
       ];
 
       __darwinAllowLocalNetworking = true;
 
-      pnpmDeps = fetchPnpmDeps {
+      mitmCache = fetchPnpmCache {
         pname = "agent-browser-dashboard";
         inherit (finalAttrs') version src;
-        inherit pnpm;
+
         pnpmWorkspaces = [ "dashboard" ];
-        fetcherVersion = 4;
-        hash = "sha256-9PXr76pm/3QR25tSxP0uqV462UGraSbhCRigpg2kbww=";
+
+        hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
       };
 
       pnpmWorkspaces = [ "dashboard" ];

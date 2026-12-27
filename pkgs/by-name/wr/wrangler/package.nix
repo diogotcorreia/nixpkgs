@@ -5,8 +5,8 @@
   makeWrapper,
   nodejs,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   autoPatchelfHook,
   cacert,
   llvmPackages,
@@ -22,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "wrangler";
   version = "4.173.1";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "cloudflare";
     repo = "workers-sdk";
@@ -29,16 +31,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-uIxwfmNHolZKMW9ThVo2LVoIBVuxBmst3RRj+5TgnHE=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       postPatch
       ;
-    pnpm = pnpm_10;
-    fetcherVersion = 3;
-    hash = "sha256-JNnD6PXNS59LfVYF/ojxjWw/tL0knqMdVbxv5It2Ods=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
   # pnpm packageManager version in workers-sdk root package.json may not match nixpkgs
   postPatch = ''
@@ -66,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     makeWrapper
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_10
     jq
     moreutils

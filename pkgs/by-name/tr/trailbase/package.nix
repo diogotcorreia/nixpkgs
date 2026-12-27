@@ -3,7 +3,7 @@
   stdenv,
   rustPlatform,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   aws-lc,
   pkg-config,
   protobuf,
@@ -15,7 +15,7 @@
   sqlite,
   zstd,
   pnpm_11,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   versionCheckHook,
   nix-update-script,
   nixosTests,
@@ -66,16 +66,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # https://pnpm.io/filtering#--filter-package_name-1
   pnpmWorkspaces = [ "trailbase-admin-ui..." ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       pnpmWorkspaces
       ;
-    inherit pnpm;
-    fetcherVersion = 5;
-    hash = "sha256-I1fU+4z/2Q1rh4hCuXUru9ni0Only67f9WlstTqiF+0=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   # wasmtime's cargo-auditable build is broken:
@@ -88,7 +87,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     protobuf
     nodejs
     pnpm
-    pnpmConfigHook
+    pnpmCacheConfigHook
     rustPlatform.bindgenHook
   ];
 

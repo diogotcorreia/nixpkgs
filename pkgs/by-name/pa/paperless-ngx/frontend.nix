@@ -1,8 +1,8 @@
 {
   stdenv,
   lib,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpm_11,
   nodejs,
   node-gyp,
@@ -24,18 +24,18 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = src + "/src-ui";
 
-  pnpmDeps = fetchPnpmDeps {
-    inherit pnpm;
+  mitmCache = fetchPnpmCache {
+
     inherit (finalAttrs) pname version src;
-    fetcherVersion = 5;
-    hash = "sha256-pzFa1D2IUXZX+wDUld1Y/59uTIJEVKcdN32Ew/QSZQ0=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     node-gyp
     nodejs
     pkg-config
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [

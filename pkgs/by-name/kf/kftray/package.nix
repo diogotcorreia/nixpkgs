@@ -3,7 +3,7 @@
   cargo-nextest,
   cargo-tauri,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   git,
   glib,
   gtk3,
@@ -19,7 +19,7 @@
   openssl,
   perl,
   pkg-config,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   pnpm_10,
   rustPlatform,
   stdenv,
@@ -89,11 +89,10 @@ stdenv.mkDerivation (
       hash = cargoHash;
     };
 
-    pnpmDeps = fetchPnpmDeps {
+    mitmCache = fetchPnpmCache {
       inherit (finalAttrs) pname version src;
-      inherit pnpm;
-      fetcherVersion = 4;
-      hash = "sha256-E8WOJEDNY7a2jb1OAWUTzc7OvRNelCVAti9MXxZlcb0=";
+
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     };
 
     buildInputs = [
@@ -111,7 +110,7 @@ stdenv.mkDerivation (
     nativeBuildInputs = [
       rustPlatform.cargoSetupHook
       cargo-tauri.hook
-      pnpmConfigHook
+      pnpmCacheConfigHook
       pnpm
       pkg-config
       perl

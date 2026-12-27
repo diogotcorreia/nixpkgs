@@ -1,7 +1,7 @@
 {
   lib,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpm_10,
   fetchFromGitHub,
   stdenv,
@@ -22,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "seerr";
   version = "3.5.2";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "seerr-team";
     repo = "seerr";
@@ -29,11 +31,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-kwbGwWiB0F4GbI+/Q4NKW9hrbIn8yaS5FmA8eImIFVA=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    fetcherVersion = 3;
-    hash = "sha256-NiptqZ+r8JsH47sapaKPo3D3DojCn6j0g/OXkhmjNuU=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   buildInputs = [ sqlite ];
@@ -43,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
     python3Packages.distutils
     nodejs-slim
     makeWrapper
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
   ];
 

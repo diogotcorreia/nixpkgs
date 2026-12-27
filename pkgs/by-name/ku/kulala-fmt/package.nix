@@ -2,12 +2,12 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   kulala-core,
   makeBinaryWrapper,
   nodejs,
   pnpm_11,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -24,18 +24,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-sARZDtrF8JihVuE2Ix/f4h/OWIbdGW48xpVJlVmTdYY=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_11;
-    fetcherVersion = 4;
-    hash = "sha256-wPMWFYRd3R570oAMORHTKamE0qcmIT+LFRuTiXFX97M=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     makeBinaryWrapper
     nodejs
     pnpm_11
-    pnpmConfigHook
+    pnpmCacheConfigHook
   ];
 
   buildPhase = ''

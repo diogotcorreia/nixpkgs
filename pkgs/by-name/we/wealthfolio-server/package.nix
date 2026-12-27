@@ -2,10 +2,10 @@
   lib,
   fetchFromGitHub,
   rustPlatform,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   stdenv,
   pnpm_10,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   nodejs,
   makeWrapper,
   pkg-config,
@@ -28,19 +28,17 @@ rustPlatform.buildRustPackage (
       __structuredAttrs = true;
       strictDeps = true;
 
-      pnpmDeps = fetchPnpmDeps {
+      mitmCache = fetchPnpmCache {
         pname = frontendPname;
         inherit (finalAttrs) version src;
 
-        pnpm = pnpm_10;
-        fetcherVersion = 3;
-        hash = "sha256-KDddB7WojUt9ECAqYoOjYBiPItRQZZ4u7utLD729AXk=";
+        hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
       };
 
       nativeBuildInputs = [
         nodejs
         pnpm_10
-        pnpmConfigHook
+        pnpmCacheConfigHook
       ];
 
       buildPhase = ''

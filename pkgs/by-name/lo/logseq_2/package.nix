@@ -3,7 +3,7 @@
   stdenv,
 
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   writeShellScriptBin,
 
   dune,
@@ -20,7 +20,7 @@
   nodejs-slim,
   pkg-config,
   pnpm_10,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   python3,
   removeReferencesTo,
   xcbuild,
@@ -52,32 +52,31 @@ stdenv.mkDerivation (finalAttrs: {
     ./bump-node-abi.patch
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     pname = "${finalAttrs.pname}-${finalAttrs.version}";
     inherit (finalAttrs) src patches;
-    inherit pnpm;
-    fetcherVersion = 3;
-    hash = "sha256-xdEEk5N/G0wGHBYvFLe8N2EL66DYUpVpCSHkvvbsIuE=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
-  cliPnpmDeps = fetchPnpmDeps {
+  cliPnpmDeps = fetchPnpmCache {
     pname = "${finalAttrs.pname}-${finalAttrs.version}-cli";
     inherit (finalAttrs) src patches;
-    inherit pnpm;
+
     postPatch = "cd cli";
     pnpmInstallFlags = [ "--ignore-workspace" ];
-    fetcherVersion = 3;
-    hash = "sha256-EWSyhc/6oJGMqz1vcfspJiOuQSzqTRS3Oyy/Fpg7Jrk=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
-  resourcesPnpmDeps = fetchPnpmDeps {
+  resourcesPnpmDeps = fetchPnpmCache {
     pname = "${finalAttrs.pname}-${finalAttrs.version}-resources";
     inherit (finalAttrs) src patches;
-    inherit pnpm;
+
     postPatch = "cd resources";
     pnpmInstallFlags = [ "--ignore-workspace" ];
-    fetcherVersion = 3;
-    hash = "sha256-qSpEC2gTLn785MbJIfqJhtVjN4PObhbk9UxGJDw1wjs=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   clojureHome = stdenv.mkDerivation {
@@ -167,7 +166,7 @@ stdenv.mkDerivation (finalAttrs: {
       nodejs-slim.npm
       pkg-config
       pnpm
-      pnpmConfigHook
+      pnpmCacheConfigHook
       python3
       removeReferencesTo
 

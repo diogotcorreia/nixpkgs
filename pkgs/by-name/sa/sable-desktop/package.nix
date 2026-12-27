@@ -12,7 +12,7 @@
   pipewire,
   pkg-config,
   pnpm_12,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   rustPlatform,
   rustc,
   sable-next-unwrapped,
@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
   inherit (sable-next-unwrapped)
     version
     src
-    pnpmDeps
+    mitmCache
     cargoDeps
     ;
 
@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
     nodejs-slim
     pkg-config
     pnpm_12
-    pnpmConfigHook
+    pnpmCacheConfigHook
     rustPlatform.bindgenHook
     rustPlatform.cargoSetupHook
     cargo

@@ -3,14 +3,16 @@
   stdenv,
   fetchFromGitHub,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   nodejs,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "meshtastic-web";
   version = "2.6.7";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "meshtastic";
@@ -28,21 +30,20 @@ stdenv.mkDerivation (finalAttrs: {
 
   pnpmWorkspaces = [ "*" ];
   pnpmRoot = "packages/web";
-  pnpmDeps = fetchPnpmDeps {
-    pnpm = pnpm_10;
-    fetcherVersion = 4;
+  mitmCache = fetchPnpmCache {
+
     inherit (finalAttrs)
       pname
       version
       src
       pnpmWorkspaces
       ;
-    hash = "sha256-0o/g5FVzSGX9xtQ8DZGjakwOnPXvlA95tdD/VNymB1M=";
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     pnpm_10
-    pnpmConfigHook
+    pnpmCacheConfigHook
     nodejs
   ];
 

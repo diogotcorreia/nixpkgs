@@ -8,8 +8,8 @@
   libredirect,
   nodejs,
   pnpm_11,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   restic,
   stdenv,
   util-linux,
@@ -53,16 +53,16 @@ let
 
     nativeBuildInputs = [
       nodejs
-      pnpmConfigHook
+      pnpmCacheConfigHook
       pnpm
     ];
 
-    pnpmDeps = fetchPnpmDeps {
+    mitmCache = fetchPnpmCache {
       inherit (finalAttrs) pname version src;
-      inherit pnpm;
+
       sourceRoot = "${finalAttrs.src.name}/webui";
-      fetcherVersion = 4;
-      hash = "sha256-ml6IRGtsXWczExOj8n/J1G44a3X0LbUpOptZkS9jtrg=";
+
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     };
 
     postPatch = ''

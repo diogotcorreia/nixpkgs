@@ -4,7 +4,7 @@
   cargo-tauri,
   cef-binary,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   gtk3,
   lib,
   libpulseaudio,
@@ -19,7 +19,7 @@
   openssl,
   pkg-config,
   pnpm_11,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   rustPlatform,
   wrapGAppsHook3,
   xdg-utils,
@@ -58,11 +58,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   pnpmRoot = "../..";
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname src version;
-    pnpm = pnpm_11;
-    fetcherVersion = 5;
-    hash = "sha256-IKEhkEWNI1jclessSFKxUNmDnGtiLRhntVX9tEzeC2Y=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   cargoRoot = "../..";
@@ -115,7 +114,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     nodejs
     pkg-config
     pnpm_11
-    pnpmConfigHook
+    pnpmCacheConfigHook
     rustPlatform.bindgenHook
     wrapGAppsHook3
   ];

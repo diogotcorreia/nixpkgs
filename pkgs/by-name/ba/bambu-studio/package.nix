@@ -2,10 +2,10 @@
   stdenv,
   lib,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   nodejs,
   pnpm_10,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   cmake,
   ninja,
   pkg-config,
@@ -74,6 +74,8 @@ in
 stdenv.mkDerivation (finalAttrs: {
   pname = "bambu-studio";
   version = "02.08.00.50";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "bambulab";
@@ -251,19 +253,18 @@ stdenv.mkDerivation (finalAttrs: {
       nativeBuildInputs = [
         nodejs
         pnpm_10
-        pnpmConfigHook
+        pnpmCacheConfigHook
       ];
 
-      pnpmDeps = fetchPnpmDeps {
+      mitmCache = fetchPnpmCache {
         inherit (finalAttrs')
           pname
           version
           src
           sourceRoot
           ;
-        pnpm = pnpm_10;
-        fetcherVersion = 5;
-        hash = "sha256-zV88mxayrMvkfa7eGXEaCWlRvhsbfWyQXVN3CZXddhI=";
+
+        hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
       };
 
       buildPhase = ''

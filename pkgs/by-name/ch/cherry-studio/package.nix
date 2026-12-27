@@ -2,12 +2,12 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   git,
   electron_45,
   nodejs-slim_24,
   pnpm_12,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   makeWrapper,
   writableTmpDirAsHomeHook,
   copyDesktopItems,
@@ -81,19 +81,19 @@ stdenv.mkDerivation (finalAttrs: {
         "'$out/opt/cherry-studio/resources'"
   '';
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
+
     nativeBuildInputs = [ git ];
-    fetcherVersion = 5;
-    hash = "sha256-d1wpSqC7I6kEiZWrGBv6QXW//asf8zz7yisMHVg3/YM=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs
     (nodejs.python.withPackages (ps: with ps; [ setuptools ]))
     pnpm
-    pnpmConfigHook
+    pnpmCacheConfigHook
     makeWrapper
     writableTmpDirAsHomeHook
     copyDesktopItems

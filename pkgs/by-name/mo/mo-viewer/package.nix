@@ -3,12 +3,12 @@
   stdenvNoCC,
   buildGoModule,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   applyPatches,
   yq,
   nodejs,
   pnpm_10,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   installShellFiles,
   versionCheckHook,
   nix-update-script,
@@ -47,18 +47,17 @@ buildGoModule (finalAttrs: {
 
     pnpmRoot = "internal/frontend";
 
-    pnpmDeps = fetchPnpmDeps {
+    mitmCache = fetchPnpmCache {
       inherit (finalFrontendAttrs) pname version src;
       sourceRoot = "${finalFrontendAttrs.src.name}/internal/frontend";
-      pnpm = pnpm_10;
-      fetcherVersion = 4;
-      hash = "sha256-RXQZJAl0fFvX77XINvcsnTnSy4br84zN8La+lEN1M+o=";
+
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     };
 
     nativeBuildInputs = [
       nodejs
       pnpm_10
-      pnpmConfigHook
+      pnpmCacheConfigHook
     ];
 
     buildPhase = ''

@@ -8,8 +8,8 @@
   makeWrapper,
   nixosTests,
   nodejs_26,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpmBuildHook,
   pnpm_12,
   prisma_7,
@@ -79,7 +79,7 @@ let
             tag = finalAttrs.version;
             hash = "sha256-hqYjtgr6fAGg44PkEy5XsnMmTrvoQ/JQWySEdCNu5oA=";
           };
-          pnpmDeps = prevAttrs.pnpmDeps.override {
+          mitmCache = prevAttrs.pnpmDeps.override {
             inherit (finalAttrs) src version;
             fetcherVersion = 4;
             hash = "sha256-N7dbJ064+vFRjvCmpz5Fr5Xk3egVXxQo1LDILwgBeGo=";
@@ -94,7 +94,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     makeWrapper
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpmBuildHook
     pnpm
   ];
@@ -124,15 +124,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       --replace-fail 'await format(written);' ""
   '';
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       ;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-CwptjG5RCrqhy1dk2GUHKhBQAHW36hh93QA8ltvj2BI=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   env.NODE_ENV = "production";

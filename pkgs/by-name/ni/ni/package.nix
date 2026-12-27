@@ -3,8 +3,8 @@
   stdenv,
   fetchFromGitHub,
   nodejs,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpm_11,
   npmHooks,
   versionCheckHook,
@@ -16,6 +16,8 @@ in
 stdenv.mkDerivation (finalAttrs: {
   pname = "ni";
   version = "30.6.0";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "antfu-collective";
@@ -29,16 +31,15 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "prepare" "dont-prepare"
   '';
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-JAXq7hkhcqynYDH2OsVWBvFQBLFdGB5su806hGe54zM=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
     npmHooks.npmInstallHook
   ];

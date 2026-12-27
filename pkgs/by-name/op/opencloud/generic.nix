@@ -27,9 +27,9 @@
   stdenvNoCC,
   nodejs,
   pnpm_11,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   pnpmBuildHook,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
 }:
 
 let
@@ -64,16 +64,15 @@ let
       hash = webHash;
     };
 
-    pnpmDeps = fetchPnpmDeps {
+    mitmCache = fetchPnpmCache {
       inherit (finalAttrs) pname version src;
-      pnpm = pnpm_11;
-      fetcherVersion = 4;
-      hash = webPnpmDepsHash;
+
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     };
 
     nativeBuildInputs = [
       nodejs
-      pnpmConfigHook
+      pnpmCacheConfigHook
       pnpm_11
     ];
 
@@ -109,17 +108,17 @@ let
 
     pnpmRoot = "services/idp";
 
-    pnpmDeps = fetchPnpmDeps {
+    mitmCache = fetchPnpmCache {
       inherit (finalAttrs) pname version src;
-      pnpm = pnpm_11;
+
       sourceRoot = "${finalAttrs.src.name}/${finalAttrs.pnpmRoot}";
-      fetcherVersion = 4;
-      hash = idpWebPnpmDepsHash;
+
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     };
 
     nativeBuildInputs = [
       nodejs
-      pnpmConfigHook
+      pnpmCacheConfigHook
       pnpmBuildHook
       pnpm_11
     ];

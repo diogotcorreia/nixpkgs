@@ -3,8 +3,8 @@
   stdenv,
   fetchFromGitHub,
   pnpm_11,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   nodejs,
   nix-update-script,
   fetchpatch2,
@@ -15,6 +15,8 @@ in
 stdenv.mkDerivation (finalAttrs: {
   pname = "astro-language-server";
   version = "2.16.10";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "withastro";
@@ -39,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     "@astrojs/ts-plugin"
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
@@ -47,15 +49,15 @@ stdenv.mkDerivation (finalAttrs: {
       pnpmWorkspaces
       patches
       ;
-    inherit pnpm;
+
     # pnpm 11 stores state in a SQLite binary, fetcherVersion = 4 dumps it to a deterministic SQL text file
-    fetcherVersion = 4;
-    hash = "sha256-dqqvN8FMLjEbTtgQRkkURD7clMJ/OL9Mbk6icc4KU60=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
   ];
 

@@ -3,11 +3,11 @@
   stdenv,
   rustPlatform,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   cargo-tauri,
   nodejs,
   pnpm_10,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   wrapGAppsHook4,
   webkitgtk_4_1,
   pkg-config,
@@ -37,11 +37,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-WpcQ2Tli9T7+per1xrWQkUCGSrUaNA8Fu4HUmAgaEJM=";
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    fetcherVersion = 3;
-    hash = "sha256-kucuLDfHJ1ckEyYRPWXNBb9Vj6KmDhnOsdv+dU2VkFU=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   postPatch = ''
@@ -53,7 +52,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     cargo-tauri.hook
 
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
 
     pkg-config

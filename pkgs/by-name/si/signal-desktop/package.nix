@@ -6,8 +6,8 @@
   pnpm_10,
   pnpm_11,
   node-gyp,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpmBuildHook,
   electron_45,
   python3,
@@ -75,24 +75,24 @@ let
     pnpmRoot = "sticker-creator";
     pnpmWorkspaces = [ "signal-art-creator" ];
 
-    pnpmDeps = fetchPnpmDeps {
+    mitmCache = fetchPnpmCache {
       inherit (finalAttrs)
         pname
         src
         version
         pnpmWorkspaces
         ;
-      inherit pnpm;
+
       prePnpmInstall = ''
         pnpm config set fetch-timeout 300000
       '';
-      fetcherVersion = 5;
-      hash = "sha256-kZkoqIhbYBtz1iZJ9iMrC6xwOsgXn7Z2PHbBujsNesI=";
+
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     };
 
     nativeBuildInputs = [
       nodejs
-      pnpmConfigHook
+      pnpmCacheConfigHook
       pnpmBuildHook
       pnpm
     ];
@@ -115,7 +115,7 @@ stdenv.mkDerivation (finalAttrs: {
     actool
     node-gyp
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpmBuildHook
     pnpm
     makeWrapper
@@ -183,14 +183,14 @@ stdenv.mkDerivation (finalAttrs: {
     cp ${apple-emoji} fonts/emoji.woff2
   '';
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
+
     prePnpmInstall = ''
       pnpm config set fetch-timeout 300000
     '';
-    fetcherVersion = 5;
-    hash = "sha256-kZkoqIhbYBtz1iZJ9iMrC6xwOsgXn7Z2PHbBujsNesI=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   env = {

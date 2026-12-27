@@ -3,8 +3,8 @@
   stdenv,
   fetchFromGitHub,
   callPackage,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpm_12,
   nodejs,
   makeBinaryWrapper,
@@ -35,22 +35,21 @@ stdenv.mkDerivation (finalAttrs: {
 
   pnpmWorkspaces = [ "cf" ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       pnpmWorkspaces
       ;
-    pnpm = pnpm_12;
-    fetcherVersion = 5;
-    hash = "sha256-a7XVbXtHBFxu/qfU6XIHuEVOO2j37iISoBi7RhdjN/8=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs
     pnpm_12
-    pnpmConfigHook
+    pnpmCacheConfigHook
     makeBinaryWrapper
     installShellFiles
     jq

@@ -6,7 +6,7 @@
   removeReferencesTo,
   tzdata,
   wire,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   pnpm_12,
   buildPackages,
   python3,
@@ -53,7 +53,7 @@ buildGo127Module (finalAttrs: {
   };
 
   # Since this is not a dependency attribute the buildPackages has to be specified.
-  pnpmDeps = buildPackages.fetchPnpmDeps {
+  mitmCache = buildPackages.fetchPnpmDeps {
     inherit (finalAttrs)
       pname
       version
@@ -95,7 +95,7 @@ buildGo127Module (finalAttrs: {
     (python3.pythonOnBuildForHost.withPackages (ps: [ ps.distutils ]))
     faketty
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_12
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ xcbuild.xcbuild ];

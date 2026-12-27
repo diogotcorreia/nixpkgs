@@ -3,10 +3,10 @@
   nodejs_26,
   nodejs-slim_26,
   node-gyp,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   fetchFromGitHub,
   pnpm_11,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   stdenv,
   lib,
   vips,
@@ -25,6 +25,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "papra";
   version = "26.8.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "papra-hq";
     repo = "papra";
@@ -37,16 +39,15 @@ stdenv.mkDerivation (finalAttrs: {
     "@papra/app-server..."
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       pnpmWorkspaces
       ;
-    pnpm = pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-WP15wPkmUI1CL6dp2FAfrGUNTLpQqnCI9ib507fWU0s=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
@@ -55,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
     node-gyp
     python3
     pkg-config
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
   ];
 

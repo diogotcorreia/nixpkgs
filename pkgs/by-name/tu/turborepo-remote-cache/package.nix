@@ -3,10 +3,10 @@
   stdenvNoCC,
   nodejs-slim_24,
   pnpm_10,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   jq,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   makeWrapper,
   nix-update-script,
   nixosTests,
@@ -22,16 +22,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-nT5GUU+uCTjJpoy/tR3LQ9S0T1DogV7W8yen6HW77v4=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_10;
-    fetcherVersion = 3;
-    hash = "sha256-v1pU+MnWdBI73vdJfb/h31bYKlM6ZjxoDh4bSjORVSc=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs-slim_24
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_10
     jq
     makeWrapper

@@ -3,8 +3,8 @@
   pnpm,
   lib,
   fetchFromGitHub,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpmBuildHook,
   nodejs,
   rustPlatform,
@@ -28,11 +28,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-7udA5KLFX+C1J1dshYJKCatj4Akz4iexGhCeCo/+q0Y=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm; # may be different than top-level pnpm
-    fetcherVersion = 5;
-    hash = "sha256-xXI+QAbQlkVqSChRvfuc6a3wbwzbqEKrmYSjKh844cI=";
+    # may be different than top-level pnpm
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   cargoRoot = "deps/extension";
@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpmBuildHook
     pnpm
     rustPlatform.cargoSetupHook

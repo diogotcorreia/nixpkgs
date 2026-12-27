@@ -4,14 +4,14 @@
   faketty,
   fetchFromGitHub,
   fetchGoModules,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   go,
   makeWrapper,
   nodejs,
   nix-update-script,
   patchelf,
   pnpm_10,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   removeReferencesTo,
   versionCheckHook,
 }:
@@ -19,6 +19,8 @@
 stdenv.mkDerivation (finalAttrs: {
   pname = "cdktn-cli";
   version = "0.25.2";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "open-constructs";
@@ -29,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   pnpmWorkspaces = [ "cdktn-cli..." ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
@@ -37,9 +39,9 @@ stdenv.mkDerivation (finalAttrs: {
       pnpmInstallFlags
       pnpmWorkspaces
       ;
-    fetcherVersion = 3;
-    hash = "sha256-VzT7a6xz/VAKkEOx6TkaO9TukO/ljPgDaqV1b2gG8L0=";
-    pnpm = pnpm_10;
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+
   };
 
   hcl2json-go-modules = fetchGoModules {
@@ -71,7 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
     nodejs
     patchelf
     pnpm_10
-    pnpmConfigHook
+    pnpmCacheConfigHook
     removeReferencesTo
   ];
 

@@ -3,8 +3,8 @@
   stdenv,
   fetchFromGitHub,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   nodejs_24,
   makeWrapper,
   ffmpeg,
@@ -32,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "zipline";
   version = "4.8.5";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "diced";
     repo = "zipline";
@@ -44,11 +46,10 @@ stdenv.mkDerivation (finalAttrs: {
     '';
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm';
-    fetcherVersion = 3;
-    hash = "sha256-Lh6udIJd4hPjLbAB2rK7s9R8R4x+wExF5njj5AvVLU4=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   buildInputs = [
@@ -57,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   nativeBuildInputs = [
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm'
     nodejs_24
     makeWrapper

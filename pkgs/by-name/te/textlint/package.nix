@@ -5,8 +5,8 @@
   makeWrapper,
   nodejs-slim,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   versionCheckHook,
   runCommand,
   textlint,
@@ -32,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "textlint";
   version = "15.7.1";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "textlint";
     repo = "textlint";
@@ -51,22 +53,21 @@ stdenv.mkDerivation (finalAttrs: {
     ./remove-overrides.patch
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       patches
       ;
-    pnpm = pnpm_10;
-    fetcherVersion = 4;
-    hash = "sha256-dWcLm8cTo8LC6IqMEe1zDxVJ7ioytKigEwYna6hiO8A=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     makeWrapper
     nodejs-slim
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_10
   ];
 

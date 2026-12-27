@@ -3,8 +3,8 @@
   stdenv,
   fetchFromGitHub,
   pnpm_11,
-  pnpmConfigHook,
-  fetchPnpmDeps,
+  pnpmCacheConfigHook,
+  fetchPnpmCache,
   nodejs,
   runCommand,
 }:
@@ -18,6 +18,8 @@ let
     pname = "matrix-js-sdk";
     version = "45.4.0";
 
+    __structuredAttrs = true;
+
     src = fetchFromGitHub {
       owner = "matrix-org";
       repo = "matrix-js-sdk";
@@ -25,16 +27,15 @@ let
       hash = "sha256-jShiMWL6qih6XjqtmACkkFU78QSsPTQmxAglNDDw+kY=";
     };
 
-    pnpmDeps = fetchPnpmDeps {
+    mitmCache = fetchPnpmCache {
       inherit (finalAttrs) pname version src;
-      inherit pnpm;
-      fetcherVersion = 5;
-      hash = "sha256-WUgjTods+RDFyV1yW/bMXCHKcXbirFlGREWJW3r6HqQ=";
+
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     };
 
     nativeBuildInputs = [
       nodejs
-      pnpmConfigHook
+      pnpmCacheConfigHook
       pnpm
     ];
 
@@ -60,6 +61,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "element-call";
   version = "0.30.2";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "element-hq";
     repo = "element-call";
@@ -67,18 +70,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-hjfX6RTNar2gBJaPmPj3eWJ0c1fiVslnW9X58M14WWI=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    fetcherVersion = 5;
-    hash = "sha256-tvNnX+IlVWYsSMEQ9v+hetaQ0BtyjgP2fPT4bp3BJsA=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   inherit matrix-js-sdk;
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
   ];
 

@@ -4,8 +4,8 @@
   stdenv,
   fetchFromGitHub,
   nodejs,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   npmHooks,
   nix-update-script,
 }:
@@ -16,6 +16,8 @@ in
 stdenv.mkDerivation (finalAttrs: {
   pname = "mgrep";
   version = "0.1.13";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "mixedbread-ai";
@@ -29,16 +31,15 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "prepare" "dont-prepare"
   '';
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    fetcherVersion = 3;
-    hash = "sha256-T1mbRDBLU4SjZSgqyKgusZe5UV9hI+/bAmBYoAWcWtQ=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
     npmHooks.npmInstallHook
   ];

@@ -9,8 +9,8 @@
   makeDesktopItem,
   makeBinaryWrapper,
   copyDesktopItems,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   nix-update-script,
 }:
 let
@@ -37,20 +37,20 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     nodejs
     pnpm
-    pnpmConfigHook
+    pnpmCacheConfigHook
     python3
     makeBinaryWrapper
     copyDesktopItems
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
+
     prePnpmInstall = ''
       cd electron
     '';
-    fetcherVersion = 5;
-    hash = "sha256-9VTlGYGyaSHnaVrRrty/SAZiHfZ63SmZH4pUnUoL2xA=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   buildPhase = ''

@@ -8,8 +8,8 @@
   cef-binary,
   nodejs,
   pnpm_11_27_0,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pkg-config,
   protobuf,
   wrapGAppsHook3,
@@ -113,7 +113,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeBuildInputs = [
     rustPlatform.cargoSetupHook
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_11_27_0
     pkg-config
     protobuf
@@ -163,16 +163,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
   );
 
   pnpmRoot = ".";
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       ;
-    pnpm = pnpm_11_27_0;
-    fetcherVersion = 4;
+
     sourceRoot = "source";
-    hash = "sha256-qgT14GNFoBCNMOIUWkmcuTYyMJ2nPtpuZ/+VNB2YwC8=";
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   patches = [

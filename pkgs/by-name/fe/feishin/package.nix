@@ -5,8 +5,8 @@
   fetchFromGitHub,
   electron_43,
   mpv-unwrapped,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpm_11,
   darwin,
   actool,
@@ -34,19 +34,19 @@ buildNpmPackage (finalAttrs: {
 
   __structuredAttrs = true;
 
-  npmConfigHook = pnpmConfigHook;
+  npmConfigHook = pnpmCacheConfigHook;
   npmBuildScript = if webVersion then "build:web" else "build";
 
   npmDeps = null;
-  pnpmDeps = fetchPnpmDeps {
-    inherit pnpm;
+  mitmCache = fetchPnpmCache {
+
     inherit (finalAttrs)
       pname
       version
       src
       ;
-    fetcherVersion = 4;
-    hash = "sha256-ltpz4e5Vv2vxt/93M4+vHUFJZjwTRwb2zrwvl1Lqjo8=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";

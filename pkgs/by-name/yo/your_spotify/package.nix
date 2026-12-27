@@ -2,8 +2,8 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpm_11,
   nodejs,
   makeWrapper,
@@ -15,6 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "your_spotify_server";
   version = "1.20.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "Yooooomi";
     repo = "your_spotify";
@@ -22,16 +24,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-0XGq4UVaNN1gTJLta0o9DnQwGwJ+S7HlGFY6DPAdGKY=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_11;
-    fetcherVersion = 4;
-    hash = "sha256-eUAzQ+LV+RZs/QEb5r7l9cisBjjWU8eGMm2r9ZNXmX8=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     makeWrapper
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_11
     nodejs
   ];
@@ -63,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
       inherit (finalAttrs)
         src
         version
-        pnpmDeps
+        mitmCache
         meta
         ;
     };

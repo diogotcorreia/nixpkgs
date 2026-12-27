@@ -5,14 +5,16 @@
   nix-update-script,
   nodejs_26,
   pnpm_12,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   replaceVars,
   stdenv,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "rsshub";
   version = "2026.12.17-8890.g430a9f0";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "DIYgod";
@@ -28,17 +30,17 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    fetcherVersion = 5;
-    hash = "sha256-Pu3fB7sgzKXhH6ePbdd5BqUr+oUFsN8AP5PVVHZXy5Y=";
-    pnpm = pnpm_12;
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+
   };
 
   nativeBuildInputs = [
     makeBinaryWrapper
     nodejs_26
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_12
   ];
 

@@ -1,13 +1,13 @@
 {
   buildGoModule,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   lib,
   writableTmpDirAsHomeHook,
   nixosTests,
   nodejs,
   pnpm_10,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   stdenvNoCC,
   testers,
 }:
@@ -62,21 +62,20 @@ buildGoModule (finalAttrs: {
         ;
       sourceRoot = "${finalAttrs'.src.name}/ui/v2.5";
 
-      pnpmDeps = fetchPnpmDeps {
+      mitmCache = fetchPnpmCache {
         inherit (finalAttrs')
           pname
           version
           src
           sourceRoot
           ;
-        pnpm = pnpm_10;
-        fetcherVersion = 4;
-        hash = "sha256-PkBQH3MNIpqivdXBBimkjHlfj48MdeAzqPfaRyF8ekg=";
+
+        hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
       };
 
       nativeBuildInputs = [
         nodejs
-        pnpmConfigHook
+        pnpmCacheConfigHook
         pnpm_10
       ];
 

@@ -3,9 +3,9 @@
   pnpm_12,
   electron_44,
   stdenv,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   nodejs_24,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   makeWrapper,
   copyDesktopItems,
   writableTmpDirAsHomeHook,
@@ -34,17 +34,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-IjZhX7L8A/c8DXUV6/hkMyKzDI+c3yQkORwDY+JI7lA=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-WaVS8byomMRbcdr1dsCRIrvkrlT9yW8Df2ix5/Ad2Cw=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs_24
     pnpm
-    pnpmConfigHook
+    pnpmCacheConfigHook
     makeWrapper
     copyDesktopItems
     # electron-builder writes caches under $HOME.
@@ -131,7 +130,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     inherit electron;
-    inherit (finalAttrs) pnpmDeps;
+    inherit (finalAttrs) mitmCache;
   };
 
   meta = {

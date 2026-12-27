@@ -3,14 +3,14 @@
   stdenv,
   rustPlatform,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   testers,
   installShellFiles,
   pkg-config,
   openssl,
   nodejs,
   pnpm_10,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   python3,
   zstd,
 }:
@@ -31,12 +31,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-hoRc8tOU4o8koJ53e3oSPpN9Z3Wpn6MARrhJneis/tk=";
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
     sourceRoot = "${finalAttrs.src.name}/ui";
-    inherit pnpm;
-    fetcherVersion = 3;
-    hash = "sha256-1HhpuY3KyFDhNY9ZNR4sr1cpa5s2JDvmXxN5TER8IXw=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
   pnpmRoot = "ui";
 
@@ -49,7 +48,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     installShellFiles
     pkg-config
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
     python3
   ];

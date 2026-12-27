@@ -1,12 +1,12 @@
 {
   lib,
   buildPythonPackage,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   fetchFromGitHub,
   music-assistant,
   nodejs,
   pnpm_11,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   pyprojectVersionPatchHook,
   roboto,
   setuptools,
@@ -27,15 +27,14 @@ buildPythonPackage (finalAttrs: {
   nativeBuildInputs = [
     nodejs
     pnpm_11
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pyprojectVersionPatchHook
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_11;
-    fetcherVersion = 5;
-    hash = "sha256-OlO23+8bMpIcZXxfFnuNdbfnpjaNnh6o4iuwbj+MZ0w=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   build-system = [ setuptools ];

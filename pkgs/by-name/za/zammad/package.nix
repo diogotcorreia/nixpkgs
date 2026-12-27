@@ -15,8 +15,8 @@
   moreutils,
   nodejs,
   pnpm_12,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   cacert,
   valkey,
   bash,
@@ -76,7 +76,7 @@ stdenvNoCC.mkDerivation {
   nativeBuildInputs = [
     valkey
     postgresql
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_12
     nodejs
     procps
@@ -88,12 +88,10 @@ stdenvNoCC.mkDerivation {
 
   env.RAILS_ENV = "production";
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit pname src;
-    pnpm = pnpm_12;
 
-    fetcherVersion = 4;
-    hash = "sha256-1sNzFzmpAL99KvWsmgncYz0qFWdzCuLZB7I3QHtil9E=";
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   buildPhase = ''

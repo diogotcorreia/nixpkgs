@@ -4,8 +4,8 @@
   fetchFromGitHub,
   nodejs,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   makeWrapper,
   versionCheckHook,
   nix-update-script,
@@ -25,17 +25,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-jFuvJuSRrWaw9I6axZVqQ5S0LRpVbu3avsEFV3XR2+Q=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_10;
-    fetcherVersion = 5;
-    hash = "sha256-EwlILfwggh6JDafbEb5frVzn3qnWVElaUGOmTpA7SqA=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs
     pnpm_10
-    pnpmConfigHook
+    pnpmCacheConfigHook
     makeWrapper
   ];
 

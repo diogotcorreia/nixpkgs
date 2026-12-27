@@ -4,8 +4,8 @@
   makeBinaryWrapper,
   nodejs,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   python3,
   stdenv,
   unixtools,
@@ -33,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "homepage-dashboard";
   version = "2.10.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "gethomepage";
     repo = "homepage";
@@ -40,21 +42,20 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-pezu9krkiHiOqU0eXft4y0eJAFoR1jYWOeZ6FbkNEHI=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       ;
-    pnpm = pnpm_10;
-    fetcherVersion = 3;
-    hash = "sha256-HxBqjzHqBPO7ERr5F5s2iyPZkan0yHivERQd9KqYo1k=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     makeBinaryWrapper
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_10
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ cctools ];

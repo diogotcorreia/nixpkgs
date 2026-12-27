@@ -2,8 +2,8 @@
   lib,
   buildNpmPackage,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   fetchFromGitHub,
   nix-update-script,
 }:
@@ -22,7 +22,7 @@ buildNpmPackage rec {
   };
 
   nativeBuildInputs = [ pnpm ];
-  npmConfigHook = pnpmConfigHook;
+  npmConfigHook = pnpmCacheConfigHook;
 
   installPhase = ''
     runHook preInstall
@@ -30,16 +30,14 @@ buildNpmPackage rec {
     runHook postInstall
   '';
 
-  npmDeps = pnpmDeps;
-  pnpmDeps = fetchPnpmDeps {
+  npmDeps = null;
+  mitmCache = fetchPnpmCache {
     inherit
       pname
       version
       src
-      pnpm
       ;
-    fetcherVersion = 4;
-    hash = "sha256-oEovHI8CcuOo6WaohMj3mEN/AbPOPUBGFE5q9NvCV0s=";
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   passthru.updateScript = nix-update-script {

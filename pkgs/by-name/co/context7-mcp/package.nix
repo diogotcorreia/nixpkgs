@@ -9,8 +9,8 @@
 
   nodejs,
   pnpm_10,
-  pnpmConfigHook,
-  fetchPnpmDeps,
+  pnpmCacheConfigHook,
+  fetchPnpmCache,
 }:
 let
   tag-prefix = "@upstash/context7-mcp";
@@ -20,6 +20,8 @@ in
 stdenv.mkDerivation (finalAttrs: {
   pname = "context7-mcp";
   version = "4.9.4";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "upstash";
@@ -31,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     nodejs
     pnpm
-    pnpmConfigHook
+    pnpmCacheConfigHook
     makeWrapper
     installAgentSkills
   ];
@@ -39,11 +41,10 @@ stdenv.mkDerivation (finalAttrs: {
   # the monorepo vendors the same skills for many agents and packages
   dontInstallAgentSkills = true;
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    fetcherVersion = 3;
-    hash = "sha256-jvLNIFdr4tWkYVT4v4HwaaCw9d68KWIFpHRY5v3g+8g=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   buildPhase = ''

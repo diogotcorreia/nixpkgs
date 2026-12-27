@@ -3,19 +3,19 @@
   src,
   version,
   meta,
-  pnpmDeps,
+  mitmCache,
   apiEndpoint ? "http://localhost:3000",
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   pnpm_11,
   nodejs,
 }:
 
 stdenv.mkDerivation {
   pname = "your_spotify_client";
-  inherit version src pnpmDeps;
+  inherit version src mitmCache;
 
   nativeBuildInputs = [
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_11
     nodejs
   ];

@@ -3,11 +3,11 @@
   stdenv,
   rustPlatform,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
 
   nodejs,
   pnpm_10,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   cargo-tauri,
   jq,
   moreutils,
@@ -37,15 +37,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-tUekWT0+dtc3nuUkmG8k+OID0qD7uv3P+I5SsqhE1Vs=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       ;
-    inherit pnpm;
-    fetcherVersion = 3;
-    hash = "sha256-dxRjzfD2EREjo2OVJGDMxlNbSWQhk2Y2RijKDdHNaYo=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   postPatch = ''
@@ -66,7 +65,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeBuildInputs = [
     nodejs
     pnpm
-    pnpmConfigHook
+    pnpmCacheConfigHook
 
     cargo-tauri.hook
     jq

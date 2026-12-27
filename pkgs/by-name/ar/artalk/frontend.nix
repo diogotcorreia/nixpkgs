@@ -2,9 +2,9 @@
   lib,
   stdenvNoCC,
   nodejs,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   pnpm_10,
-  fetchPnpmDeps,
+  fetchPnpmCache,
 
   artalk,
 }:
@@ -15,15 +15,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_10
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_10;
-    fetcherVersion = 4;
-    hash = "sha256-rs3isWKlV+RGA3shYZZpNImn9xJ67vpXoJmQoO6y2cE=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   # vite-plugin-checker spawns a chokidar watcher during the build, which on

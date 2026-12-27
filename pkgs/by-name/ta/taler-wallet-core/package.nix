@@ -10,8 +10,8 @@
   removeReferencesTo,
   nodejs-slim_24,
   pnpm_11,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   python3,
   gitMinimal,
   jq,
@@ -53,11 +53,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-/KxB4uBbJbnFUPAc6a++bfTwl2CM1ZYjxPTDYwRh21Q=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm';
-    fetcherVersion = 4;
-    hash = "sha256-ZoxAZ5f3Szz2goGOE5yn/aCZ5fuhDt1owZ/o1kvX7d0=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   strictDeps = true;
@@ -67,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
     customPython
     nodejs-slim_24
     nodejs-slim_24.npm
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm'
     gitMinimal
     jq

@@ -5,8 +5,8 @@
   srcOnly,
   python3,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   fetchFromGitHub,
   nodejs_24,
   vips,
@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "pds";
   version = "0.4.7001";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "bluesky-social";
     repo = "pds";
@@ -43,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
     nodejs
     pythonEnv
     pkg-config
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
     removeReferencesTo
   ]
@@ -54,16 +56,15 @@ stdenv.mkDerivation (finalAttrs: {
   # Required for `sharp` npm dependency
   buildInputs = [ vips ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       sourceRoot
       ;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-+pBYTIKZVxw3mi9PXME6UkJR1ctI5m33rFclfatK1+s=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   buildPhase = ''

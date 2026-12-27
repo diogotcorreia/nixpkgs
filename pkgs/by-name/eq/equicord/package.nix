@@ -4,8 +4,8 @@
   lib,
   nodejs,
   pnpm_11,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   stdenv,
   nix-update-script,
   discord,
@@ -22,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
   # unless upstream changes the tag schema from dates.
   version = "2026-11-21";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "Equicord";
     repo = "Equicord";
@@ -29,17 +31,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-LD0DdtnKFd8ir1CsASH8ghWaDQot9o18FVUOiuDD7IQ=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_11;
-    fetcherVersion = 4;
-    hash = "sha256-rFxPEG/BvWUnI+nu1IAZAJxye6MRkoOGS9Afj2ksRK0=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     git
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_11
   ];
 

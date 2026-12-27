@@ -3,8 +3,8 @@
   stdenv,
   fetchFromGitHub,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   nodejs-slim_24,
   versionCheckHook,
   nix-update-script,
@@ -17,6 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "tsx";
   version = "4.23.16";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "privatenumber";
     repo = "tsx";
@@ -24,20 +26,19 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-fPGwsKIg0t6QdeHL9nUHluN5Lxln0vL003XhU6Z6pEY=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       ;
-    pnpm = pnpm';
-    fetcherVersion = 3;
-    hash = "sha256-K46EroFhXVTkdvTinenpQbuC8SHsinw3XmWLxaatQHs=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs-slim
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm'
   ];
 

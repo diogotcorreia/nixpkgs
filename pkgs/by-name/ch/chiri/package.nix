@@ -8,9 +8,9 @@
   # build tools
   cargo-tauri,
   nodejs_26,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   pnpm_11,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   pkg-config,
   makeBinaryWrapper,
   wrapGAppsHook4,
@@ -39,11 +39,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-BeEpTFKWr81vNBUhHOnfrJ/yNgpZGDExnaxvIbwkBMs=";
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    hash = "sha256-IQgYbkGsPC0TbqcDxhOgVWFmpxprCCwrQI7QJx4IpAc=";
-    fetcherVersion = 4;
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+
   };
 
   nativeBuildInputs = [
@@ -51,7 +51,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     nodejs_26
     pkg-config
     pnpm
-    pnpmConfigHook
+    pnpmCacheConfigHook
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     wrapGAppsHook4

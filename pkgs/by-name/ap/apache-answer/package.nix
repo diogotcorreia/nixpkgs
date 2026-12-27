@@ -2,8 +2,8 @@
   buildGoModule,
   lib,
   fetchFromGitHub,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpm_10,
   nodejs,
   stdenv,
@@ -28,16 +28,16 @@ buildGoModule (finalAttrs: {
 
     sourceRoot = "${finalAttrs.src.name}/ui";
 
-    pnpmDeps = fetchPnpmDeps {
+    mitmCache = fetchPnpmCache {
       inherit (finalAttrs) src version pname;
-      inherit pnpm;
+
       sourceRoot = "${finalAttrs.src.name}/ui";
-      fetcherVersion = 3;
-      hash = "sha256-0Jqe0wig28Vb9y0/tZHDfE49MehNR7kJTpChz616tzU=";
+
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     };
 
     nativeBuildInputs = [
-      pnpmConfigHook
+      pnpmCacheConfigHook
       pnpm
       nodejs
     ];

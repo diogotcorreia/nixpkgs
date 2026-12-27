@@ -2,8 +2,8 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   pnpm_11_27_0,
   nodejs-slim,
   nix-update-script,
@@ -18,6 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "vue-language-server";
   version = "3.3.14";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "vuejs";
     repo = "language-tools";
@@ -25,20 +27,19 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-6u1zxgPJQcUJXn+i+iIvVy3xMwARu1sregrWqFu6gKo=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       src
       version
       ;
-    inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-ySBaiUj++HqMRQM5b2LSLkwnzDbnxplmg/Lq1dKQqGY=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs-slim
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
     makeBinaryWrapper
   ];

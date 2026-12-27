@@ -4,8 +4,8 @@
   buildGoModule,
   fetchFromGitHub,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   wails,
   wrapGAppsHook3,
   glib-networking,
@@ -38,7 +38,7 @@ buildGoModule rec {
   '';
 
   nativeBuildInputs = [
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
     wails
     wrapGAppsHook3
@@ -52,16 +52,16 @@ buildGoModule rec {
   # we use env because buildGoModule doesn't forward all normal attrs
   # this is pretty hacky
   env = {
-    pnpmDeps = fetchPnpmDeps {
+    mitmCache = fetchPnpmCache {
       inherit
         pname
         version
         src
-        pnpm
+
         ;
       sourceRoot = "${src.name}/frontend";
-      fetcherVersion = 3;
-      hash = "sha256-PiB72Lp/1vaCdPFSADmTkqdDWyHJUa0bG8YE2XaPVc4=";
+
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     };
 
     pnpmRoot = "frontend";

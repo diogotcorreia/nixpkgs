@@ -6,14 +6,14 @@
   cargo-tauri,
   cmake,
   dbus,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   flatpak,
   glib-networking,
   libayatana-appindicator,
   nix-update-script,
   nodejs,
   pkg-config,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   pnpm_10,
   rustPlatform,
   webkitgtk_4_1,
@@ -39,7 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     cmake
     nodejs
     pkg-config
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_10
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ wrapGAppsHook3 ];
@@ -87,11 +87,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   checkType = "debug";
   dontUseCmakeConfigure = true;
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    fetcherVersion = 5;
-    hash = "sha256-vmJF7FrEqBmmRWB10ZsP43+VzubATqqFWdTbWWwxbK8=";
-    pnpm = pnpm_10;
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+
   };
 
   passthru.updateScript = nix-update-script { };

@@ -1,14 +1,14 @@
 {
   buildGo127Module,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   git,
   lib,
   makeWrapper,
   nixosTests,
   nodejs_24,
   pnpm_10,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   stdenv,
 }:
 let
@@ -74,14 +74,14 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper
     nodejs_24
     pnpm_10
-    pnpmConfigHook
+    pnpmCacheConfigHook
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_10;
-    hash = pnpmDepsHash;
-    fetcherVersion = 4;
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+
   };
 
   buildPhase = ''

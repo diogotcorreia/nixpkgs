@@ -5,8 +5,8 @@
   buildGo127Module,
   nodejs-slim_24,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   testers,
   nix-update-script,
   nixosTests,
@@ -34,19 +34,18 @@ let
     nativeBuildInputs = [
       nodejs-slim_24
       pnpm
-      pnpmConfigHook
+      pnpmCacheConfigHook
     ];
 
-    pnpmDeps = fetchPnpmDeps {
+    mitmCache = fetchPnpmCache {
       inherit (finalAttrs)
         pname
         version
         src
         sourceRoot
         ;
-      inherit pnpm;
-      fetcherVersion = 4;
-      hash = "sha256-OemJpM50bh/qolGOKyqKjoc5cn/re4LFa8ll4Hhihlo=";
+
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     };
 
     buildPhase = ''

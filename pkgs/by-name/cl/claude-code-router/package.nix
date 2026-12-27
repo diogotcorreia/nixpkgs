@@ -5,8 +5,8 @@
   makeBinaryWrapper,
   nodejs,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   versionCheckHook,
 }:
 let
@@ -29,11 +29,11 @@ buildNpmPackage (finalAttrs: {
   '';
 
   npmDeps = null;
-  pnpmDeps = fetchPnpmDeps {
-    inherit pnpm;
+  mitmCache = fetchPnpmCache {
+
     inherit (finalAttrs) pname src;
-    fetcherVersion = 3;
-    hash = "sha256-8184F3ShoC6j7nov35CSZWz2dzPFQC7Bty1iTNs1qzc=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
@@ -41,7 +41,7 @@ buildNpmPackage (finalAttrs: {
     pnpm
   ];
 
-  npmConfigHook = pnpmConfigHook;
+  npmConfigHook = pnpmCacheConfigHook;
 
   installPhase = ''
     runHook preInstall

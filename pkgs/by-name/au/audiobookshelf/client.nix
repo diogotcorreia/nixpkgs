@@ -4,14 +4,16 @@
   nodejs,
 
   stdenv,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   pnpm,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   pnpmBuildHook,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "audiobookshelf-client";
   version = "1.1.0";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "audiobookshelf";
@@ -22,16 +24,15 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpmBuildHook
     pnpm
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    fetcherVersion = 5;
-    hash = "sha256-Wj4ExP3aisdaZo0JKeLhGFa4HknfFAxRaQsneTJjp3o=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   env = {

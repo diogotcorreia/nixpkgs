@@ -2,12 +2,12 @@
   lib,
   buildNpmPackage,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   fetchzip,
 
   nodejs,
   openlistPnpm ? pnpm_11,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   pnpm_11,
 }:
 buildNpmPackage (finalAttrs: {
@@ -37,14 +37,13 @@ buildNpmPackage (finalAttrs: {
   ];
 
   npmDeps = null;
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = openlistPnpm;
-    fetcherVersion = 4;
-    hash = "sha256-nT5Zmh4MDnrY2FDiTpcAOcYFovmN4nJ8yQ4FBMmfrc8=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
-  npmConfigHook = pnpmConfigHook;
+  npmConfigHook = pnpmCacheConfigHook;
 
   # [plugin vite:legacy-generate-polyfill-chunk]
   # Error: getaddrinfo ENOTFOUND localhost

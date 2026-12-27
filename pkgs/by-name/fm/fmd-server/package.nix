@@ -2,11 +2,11 @@
   lib,
   buildGoModule,
   fetchFromGitLab,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   nix-update-script,
   nodejs,
   pnpm_11,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   stdenv,
   versionCheckHook,
 }:
@@ -25,12 +25,12 @@ buildGoModule (
       hash = "sha256-3qnb44cSuPI4bB+z/6KPy7zGX4gzcUYmGn9Y2GxFogU=";
     };
 
-    pnpmDeps = fetchPnpmDeps {
+    mitmCache = fetchPnpmCache {
       inherit (ui) pname src;
-      pnpm = pnpm_11;
+
       sourceRoot = "${finalAttrs.src.name}/${ui.pnpmRoot}";
-      fetcherVersion = 4;
-      hash = "sha256-ACpYjIr+KLmspxdg4GZ4+mM8Yg8cyE972EZ64yy4CUA=";
+
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     };
 
     vendorHash = "sha256-VaNSO6J5ZDhzKpc+OSo0IyYczqIoNlz4fUaCqx2Ne/o=";
@@ -46,7 +46,7 @@ buildGoModule (
     passthru.updateScript = nix-update-script { };
 
     passthru.ui = stdenv.mkDerivation {
-      inherit (finalAttrs) version src pnpmDeps;
+      inherit (finalAttrs) version src mitmCache;
       pname = "${finalAttrs.pname}-web-ui";
 
       pnpmRoot = "web";
@@ -54,7 +54,7 @@ buildGoModule (
 
       nativeBuildInputs = [
         nodejs
-        pnpmConfigHook
+        pnpmCacheConfigHook
         pnpm_11
       ];
 

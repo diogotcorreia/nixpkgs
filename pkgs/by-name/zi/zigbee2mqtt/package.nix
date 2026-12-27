@@ -5,8 +5,8 @@
   nodejs,
   npmHooks,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   systemdLibs,
   nixosTests,
   nix-update-script,
@@ -15,6 +15,8 @@
 stdenv.mkDerivation (finalAttrs: {
   pname = "zigbee2mqtt";
   version = "2.14.4";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "Koenkk";
@@ -29,17 +31,16 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "prepack" "dont-prepack"
   '';
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_10;
-    fetcherVersion = 4;
-    hash = "sha256-nxDqMWNdjL3EUGL1vw1GQqHMnugxU1J3Xcy0jf3LuBE=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs
     npmHooks.npmInstallHook
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_10
   ];
 

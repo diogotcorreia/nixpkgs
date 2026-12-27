@@ -2,10 +2,10 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   pnpm_10,
   nodejs,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   nix-update-script,
   testers,
 }:
@@ -16,6 +16,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "skills";
   version = "1.11.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "vercel-labs";
     repo = "skills";
@@ -23,16 +25,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-47CkmTmZz4y48XY4RCTQylELMxalOEHh9jiK1UDfI70=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
-    fetcherVersion = 3;
+  mitmCache = fetchPnpmCache {
+
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    hash = "sha256-iCg3rsW6SYgbcAF+bu8pHak/gj8HRJkkpQtnntbNHxQ=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm
   ];
 

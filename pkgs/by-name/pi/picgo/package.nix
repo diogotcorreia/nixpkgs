@@ -4,8 +4,8 @@
   fetchFromGitHub,
   nodejs,
   pnpm_10,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   electron_43,
   makeWrapper,
   copyDesktopItems,
@@ -19,6 +19,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "picgo";
   version = "3.1.0";
 
+  __structuredAttrs = true;
+
   strictDeps = true;
 
   src = fetchFromGitHub {
@@ -28,17 +30,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-faZlxy8rzvDPREJ/8LTlJ+dNn4klPiP9k3v8ZWyn33g=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    inherit pnpm;
-    hash = "sha256-oatxhcNf5z9KS3u6ep/CW+xFszY50xtlKdykc383Fzg=";
-    fetcherVersion = 5;
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+
   };
 
   nativeBuildInputs = [
     nodejs
     pnpm
-    pnpmConfigHook
+    pnpmCacheConfigHook
     makeWrapper
     copyDesktopItems
   ];

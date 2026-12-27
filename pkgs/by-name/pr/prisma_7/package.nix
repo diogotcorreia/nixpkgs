@@ -9,13 +9,15 @@
   makeWrapper,
   moreutils,
   callPackage,
-  pnpmConfigHook,
-  fetchPnpmDeps,
+  pnpmCacheConfigHook,
+  fetchPnpmCache,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "prisma_7";
   version = "7.10.1";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "prisma";
@@ -26,18 +28,17 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     nodejs_26
-    pnpmConfigHook
+    pnpmCacheConfigHook
     jq
     makeWrapper
     moreutils
     pnpm_11
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_11;
-    fetcherVersion = 4;
-    hash = "sha256-N7dbJ064+vFRjvCmpz5Fr5Xk3egVXxQo1LDILwgBeGo=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   patchPhase = ''

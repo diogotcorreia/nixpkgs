@@ -6,8 +6,8 @@
   stdenv,
   nodejs_24,
   pnpm_12,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   dart-sass,
 }:
 
@@ -19,22 +19,21 @@ stdenv.mkDerivation (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/frontend";
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       sourceRoot
       ;
-    pnpm = pnpm_12;
-    fetcherVersion = 5;
-    hash = "sha256-SeO7YIBlEzqInT+tBoz7l+gEwrXYiMrptkQg34Ql3Aw=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs_24
     dart-sass
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_12
   ];
 

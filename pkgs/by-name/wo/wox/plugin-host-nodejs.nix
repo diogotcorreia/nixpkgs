@@ -2,9 +2,9 @@
   lib,
   stdenv,
   wox,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   nodejs,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   pnpm_11,
   typescript,
 }:
@@ -17,21 +17,20 @@ stdenv.mkDerivation (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/wox.plugin.host.nodejs";
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       sourceRoot
       ;
-    pnpm = pnpm_11;
-    fetcherVersion = 4;
-    hash = "sha256-6zQDbNUxysqwrRaEMp8Sb5Vcf2HdkkdrdCpJwG8pHSs=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_11
     typescript
   ];

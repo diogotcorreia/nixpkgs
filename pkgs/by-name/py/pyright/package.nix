@@ -2,9 +2,9 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   pnpm_11,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   nodejs,
   makeBinaryWrapper,
   nix-update-script,
@@ -31,22 +31,21 @@ stdenv.mkDerivation (finalAttrs: {
     "pyright"
   ];
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       pnpmWorkspaces
       ;
-    pnpm = pnpm_11;
-    fetcherVersion = 4;
-    hash = "sha256-juei/EB2z5h2t1l2aocxuWY8WLfh/gxNKDI5ZB3h9PM=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs
     pnpm_11
-    pnpmConfigHook
+    pnpmCacheConfigHook
     makeBinaryWrapper
   ];
 

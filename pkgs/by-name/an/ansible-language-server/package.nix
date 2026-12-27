@@ -2,16 +2,18 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   makeWrapper,
   nodejs,
   pnpm_11,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   python3,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "ansible-language-server";
-  version = finalAttrs.vscodeAnsibleVersion; # Language server version from the repo at packages/ansible-language-server/package.json is stuck at 0.0.0
+  version = finalAttrs.vscodeAnsibleVersion;
+
+  __structuredAttrs = true; # Language server version from the repo at packages/ansible-language-server/package.json is stuck at 0.0.0
   vscodeAnsibleVersion = "26.11.0"; # vscode-ansible version
 
   src = fetchFromGitHub {
@@ -24,21 +26,20 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     makeWrapper
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_11
   ];
 
   pnpmWorkspaces = [ "@ansible/ansible-language-server" ];
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pnpmWorkspaces
       pname
       version
       src
       ;
-    pnpm = pnpm_11;
-    fetcherVersion = 4;
-    hash = "sha256-SSRcA4GQ8yAQ7l5hoB52RuuFjSMrmKCKpDM/QksoZUo=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   buildPhase = ''

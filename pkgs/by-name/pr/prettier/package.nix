@@ -1,11 +1,11 @@
 {
   fetchFromGitHub,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   lib,
   fetchurl,
   makeBinaryWrapper,
   nodejs,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   pnpm_11,
   stdenv,
   versionCheckHook,
@@ -81,6 +81,8 @@ let
     pname = "binding-wasm32-wasi";
     version = "0.139.0";
 
+    __structuredAttrs = true;
+
     src = fetchurl {
       url = "https://registry.npmjs.org/@oxc-parser/${finalAttrs.pname}/-/${finalAttrs.pname}-${finalAttrs.version}.tgz";
       sha256 = "sha256-mQYWVK52hHi3gsXKpPxK7liQEg16wxKjY2hjkX9NPZE=";
@@ -88,7 +90,7 @@ let
 
     nativeBuildInputs = [
       nodejs
-      pnpmConfigHook
+      pnpmCacheConfigHook
       pnpm
     ];
 
@@ -96,7 +98,7 @@ let
       ./pnpm-lock_prettier-oxc-wasm-parser.patch
     ];
 
-    pnpmDeps = fetchPnpmDeps {
+    mitmCache = fetchPnpmCache {
       inherit (finalAttrs)
         pname
         version
@@ -104,9 +106,7 @@ let
         patches
         ;
 
-      inherit pnpm;
-      fetcherVersion = 4;
-      hash = "sha256-Vv6iiYCr/DS6sdQXaykeoPRbbqOVaVq2l8PK72mFjvo=";
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     };
 
     buildPhase = ''

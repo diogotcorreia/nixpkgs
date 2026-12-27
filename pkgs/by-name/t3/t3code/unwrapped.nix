@@ -21,9 +21,9 @@
   vulkan-loader,
   writeDarwinBundle,
   xcbuild,
-  fetchPnpmDeps,
+  fetchPnpmCache,
   pnpm_12,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   pnpmBuildHook,
 }:
 
@@ -71,7 +71,7 @@ stdenv.mkDerivation (
       jq
       makeBinaryWrapper
       nodejs
-      pnpmConfigHook
+      pnpmCacheConfigHook
       pnpmBuildHook
       pnpm
     ]
@@ -111,8 +111,8 @@ stdenv.mkDerivation (
         --replace-fail '"undici": "catalog:"' '"undici": "8.12.4"'
     '';
 
-    pnpmDeps = fetchPnpmDeps {
-      inherit pnpm;
+    mitmCache = fetchPnpmCache {
+
       inherit (finalAttrs)
         pname
         version
@@ -121,8 +121,7 @@ stdenv.mkDerivation (
         prePnpmInstall
         ;
 
-      fetcherVersion = 5;
-      hash = "sha256-/OnlJ15FHNm53qjSpTW5l8007olKp5cAuJ18dk6VAzI=";
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     };
 
     # Don't let pnpm reinstall dependencies after the version update.

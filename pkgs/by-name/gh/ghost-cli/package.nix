@@ -4,8 +4,8 @@
   fetchFromGitHub,
   nodejs,
   pnpm_11,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  fetchPnpmCache,
+  pnpmCacheConfigHook,
   npmHooks,
   versionCheckHook,
   nix-update-script,
@@ -15,6 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "ghost-cli";
   version = "1.32.2";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "TryGhost";
     repo = "Ghost-CLI";
@@ -22,16 +24,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-wXdMNREukjp3ozyBOM1JuAvEAcsTf+5mvWPTTNf2+o8=";
   };
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_11;
-    fetcherVersion = 4;
-    hash = "sha256-u9g/EupJEkgq7vJMh+hkwNXj8d7oD9/5y83x4fJhLII=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   nativeBuildInputs = [
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     pnpm_11
     npmHooks.npmInstallHook
   ];

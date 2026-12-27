@@ -11,12 +11,12 @@
   copyDesktopItems,
   darwin,
   pnpm_12,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
   nodejs,
   perl,
   electron,
   nix-update-script,
-  fetchPnpmDeps,
+  fetchPnpmCache,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -26,16 +26,15 @@ stdenv.mkDerivation (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/desktop";
 
-  pnpmDeps = fetchPnpmDeps {
+  mitmCache = fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       sourceRoot
       ;
-    pnpm = pnpm_12;
-    fetcherVersion = 5;
-    hash = "sha256-8TmJj0X9Lmz10fAj0WrRTvHxK5xM1gOq5sOMgKXzGtM=";
+
+    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   };
 
   env = {
@@ -47,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
     nodejs
     perl
     pnpm_12
-    pnpmConfigHook
+    pnpmCacheConfigHook
     frontend
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ copyDesktopItems ]

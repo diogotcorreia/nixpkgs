@@ -7,11 +7,11 @@
   runtimeShellPackage,
   stdenv,
   versionCheckHook,
-  pnpmConfigHook,
+  pnpmCacheConfigHook,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "immich-cli";
-  inherit (immich) version src pnpmDeps;
+  inherit (immich) version src mitmCache;
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
     jq
     makeWrapper
     nodejs
-    pnpmConfigHook
+    pnpmCacheConfigHook
     immich.pnpm
   ];
 
