@@ -62,9 +62,24 @@ let
       hash = "sha256-gNs8Vqk+kVJo6eD0TPmN9BvoEaABS8Abu5wacy/CEc8=";
     };
     "12" = {
-      version = "12.28.0";
-      srcHash = "sha256-EgKdmqkT0LPXb5rN8NGMTZiWjwNFoT88OBIyYFcVaWU=";
-      cargoHash = "sha256-kETnyord1O/8WZS09HP40FamYSJGJxBmY7uGIBfHJaU=";
+      version = "12.9.0";
+      srcHash = "sha256-lcs9nh9GIKfy5QYabUCj/pIpePAjLeeKBlu4UKm8zgM=";
+      cargoHash = "sha256-Kyow1HuClzc8qBh1GUUaboOB28ut321hUNVSzctyKEE=";
+      patches = [
+        (fetchpatch {
+          name = "CVE-2026-145650.patch";
+          url = "https://github.com/pnpm/pnpm/commit/6bfdae0fbb280b0774e1e8a2cf75932692e81cf8.patch?full_index=1";
+          excludes = [
+            ".changeset/*"
+            "*/tests/*"
+            "*/tests.rs"
+          ];
+          hash = "sha256-1drm6HKIeC83aNS9dJyBTlZA4q3M1zeIGWsJgV2TD0M=";
+        })
+      ];
+      # webpki-root-certs 1.0.10 removes emSign ECC Root CA - G3.
+      # rustls-webpki 0.103.16 blocks the revoked eMudhra intermediates.
+      cargoPatches = [ ./12-bump-webpki.patch ];
     };
   };
 
