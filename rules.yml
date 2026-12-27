@@ -1,3 +1,61 @@
+id: add_structuredAttrs
+language: Nix
+utils:
+  is-pnpm-drv:
+    kind: apply_expression
+    all:
+      - has:
+          kind: select_expression
+          regex: ^stdenv\.mkDerivation$
+      - has:
+          field: argument
+          not:
+            has:
+              stopBy: end
+              pattern:
+                context: '{ __structuredAttrs = true; }'
+                selector: binding
+      - has:
+          field: argument
+          has:
+            stopBy: end
+            kind: identifier
+            pattern: pnpmDeps
+            inside:
+              any:
+              - kind: attrpath
+                inside:
+                  kind: binding
+              - kind: inherited_attrs
+  is-pnpm-drv-param:
+    inside:
+      any:
+        - matches: is-pnpm-drv
+        - kind: function_expression
+          inside:
+            kind: parenthesized_expression
+            inside:
+              matches: is-pnpm-drv
+        - kind: let_expression
+          matches: is-pnpm-drv-param
+rule:
+  pattern:
+    context: '{ version = $VERSION; }'
+    selector: binding
+  inside:
+    kind: binding_set
+    inside:
+      any:
+        - kind: attrset_expression
+          matches: is-pnpm-drv-param
+        - kind: rec_attrset_expression
+          matches: is-pnpm-drv-param
+
+fix: |-
+  version = $VERSION;
+
+  __structuredAttrs = true;
+---
 id: rename_pnpmDeps
 language: Nix
 rule:
