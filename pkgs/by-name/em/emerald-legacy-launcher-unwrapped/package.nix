@@ -40,7 +40,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-be58BKvF3efjop6aZxypJbmdAf8bdeuW6+sDYIfFpCo=";
   };
 
   __structuredAttrs = true;

@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
       pnpmWorkspaces
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-lXTskP77eiO0PRyHD/Fv0pEz3Oh5uf8PBU/tNmvhJls=";
   };
 
   nativeBuildInputs = [

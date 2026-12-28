@@ -144,7 +144,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     sourceRoot = "${finalAttrs.src.name}/${finalAttrs.pnpmRoot}";
     # The console's package.json pins pnpm 10 (`packageManager`).
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-qBPKlO5F2y2h73iNiPXsfmNpXZaxEFKjquIbY0qkeAA=";
   };
 
   nativeBuildInputs = [

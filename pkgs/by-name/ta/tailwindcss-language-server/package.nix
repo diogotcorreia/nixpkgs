@@ -27,7 +27,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       pnpmWorkspaces
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-BS1lEgobhTYKCrct71gH/6BhBFzWEBXcehByBHX4ay4=";
   };
 
   nativeBuildInputs = [

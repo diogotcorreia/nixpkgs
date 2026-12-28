@@ -29,7 +29,7 @@ stdenvNoCC.mkDerivation rec {
       src
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-VTI9tiugx7aGBIMxAq/O9VuIyB1VHGsJ80BY6yQYMg0=";
   };
 
   nativeBuildInputs = [

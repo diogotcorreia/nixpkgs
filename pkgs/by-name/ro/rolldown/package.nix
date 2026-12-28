@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     version = finalAttrs.version;
     src = finalAttrs.src;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-7KDX9yooxKov4ftvmWIM8vI+4S38HmyrBlKRSkP+mrE=";
   };
 
   # cmake is only needed for Rust build (mimalloc-sys), not for a top-level configure

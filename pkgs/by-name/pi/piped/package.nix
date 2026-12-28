@@ -37,7 +37,7 @@ buildNpmPackage rec {
       version
       src
       ;
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-GXyJBIs79TqearQtkyFOjl9/86DPLXlEIqfImhD2Zmg=";
   };
 
   passthru.updateScript = nix-update-script {

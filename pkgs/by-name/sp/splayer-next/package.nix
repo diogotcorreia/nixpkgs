@@ -55,7 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
       prePatch
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-buTkjkvso6ChFex9W3m5KglPrdTU54LaQg43WQ0PxjA=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {

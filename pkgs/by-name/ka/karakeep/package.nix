@@ -67,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
       patches
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-RCidZ9re4bhd18lCi9S1AC7Y6YrnyAGCkTsQlVBpOzQ=";
   };
   buildPhase = ''
     runHook preBuild

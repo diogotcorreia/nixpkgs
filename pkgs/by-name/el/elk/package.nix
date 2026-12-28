@@ -53,7 +53,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       src
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-xf5Ib106o9Jhxe5zThXN8PPF/hER9xQUTysMKOOO6oU=";
   };
 
   env.NUXT_TELEMETRY_DISABLED = "1";

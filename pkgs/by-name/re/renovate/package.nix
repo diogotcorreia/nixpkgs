@@ -62,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
   mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-DkYzQ/KOMDMn2gWlNt98l2jq2uI1B45nvytM2XP4JM8=";
   };
 
   # pnpm install gets run with --ignore-scripts so we need to manually build native dependencies (e.g. re2)

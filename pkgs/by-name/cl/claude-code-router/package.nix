@@ -33,7 +33,7 @@ buildNpmPackage (finalAttrs: {
 
     inherit (finalAttrs) pname src;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-cQvcY7EZOfLHMEvL6wDvVFCF3i9u3op4No8cgFSI4Xw=";
   };
 
   nativeBuildInputs = [

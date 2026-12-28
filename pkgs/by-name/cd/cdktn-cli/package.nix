@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
       pnpmWorkspaces
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-FYFzAT/LeRjtPQg+XB2JMXZ8DWxVYBRJC7pGDDNu//k=";
 
   };
 

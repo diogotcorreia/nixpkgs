@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
     pname = "${finalAttrs.pname}-pnpm-deps";
     inherit (finalAttrs) version src;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-Bm+lYGVmt7l7G1Meu+VRPLf1v2/PcUqx5VRbCg5DBDg=";
   };
 
   patches = [

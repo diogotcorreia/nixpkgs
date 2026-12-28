@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
     pname = "element";
     inherit (finalAttrs) version src;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-Hia+1nfWe6/wuNUGkeQlq7rc7mFmmPPyisYS1mGhTPc=";
   };
 
   env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {

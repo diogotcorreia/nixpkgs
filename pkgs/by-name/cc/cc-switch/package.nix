@@ -46,7 +46,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       src
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-M+hMlQ264C/J9mjbbXeMb4y4VBOniDGwGxXn0W/IlkM=";
   };
 
   postPatch = ''

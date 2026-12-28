@@ -39,7 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       cd app
     '';
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-XBYDKJ3VBobHb2vSo/WCCypa9CwBA8R4KsTsCLEHq1k=";
   };
 
   nativeBuildInputs = [

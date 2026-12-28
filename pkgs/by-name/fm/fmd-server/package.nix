@@ -30,7 +30,7 @@ buildGoModule (
 
       sourceRoot = "${finalAttrs.src.name}/${ui.pnpmRoot}";
 
-      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+      hash = "sha256-H99WbeOWg8EQ5WM6aPKuDkTbCyNVc9WIRaH7VpfRcJ4=";
     };
 
     vendorHash = "sha256-VaNSO6J5ZDhzKpc+OSo0IyYczqIoNlz4fUaCqx2Ne/o=";

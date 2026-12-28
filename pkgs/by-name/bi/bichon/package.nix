@@ -35,7 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
     sourceRoot = "${finalAttrs.src.name}/web";
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-7c868JSDf3VjyBAwtmN5D3uvAJ7pWo1+5nLIogyIdhQ=";
   };
   pnpmRoot = "web";
 

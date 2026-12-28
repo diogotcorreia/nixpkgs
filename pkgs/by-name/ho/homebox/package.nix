@@ -41,7 +41,7 @@ buildGoModule {
     inherit pname version;
     src = "${src}/frontend";
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-OR637U+7BRhPXU/JbkfG5Ncc68UDVKbXEutfMYyR5aU=";
   };
   pnpmRoot = "../frontend";
 

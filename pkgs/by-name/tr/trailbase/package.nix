@@ -74,7 +74,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       pnpmWorkspaces
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-tufu7CUV2L28LQeQmtLuK7fPaM6DoNm6swJz9fg8QrQ=";
   };
 
   # wasmtime's cargo-auditable build is broken:

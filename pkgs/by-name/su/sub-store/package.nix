@@ -48,7 +48,7 @@ buildNpmPackage (finalAttrs: {
       postPatch
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-8okSxT+mKaJ2GJZ/zmfVMGp7Npz+rweQ93y6781Y+ho=";
   };
 
   npmConfigHook = pnpmCacheConfigHook;

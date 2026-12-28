@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
     inherit (finalAttrs) pname src version;
 
     pnpmInstallFlags = [ "--no-frozen-lockfile" ];
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-xhFh3VlZF0Cdin30al/2debOeqN+kBgYwNd57YsPQ7M=";
   };
 
   nativeBuildInputs = [

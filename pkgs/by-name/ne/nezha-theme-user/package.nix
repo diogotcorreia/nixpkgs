@@ -36,7 +36,7 @@ buildNpmPackage (finalAttrs: {
   mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-rM4YZwP1bn093lS8i3uhmDLD6GNowYGinEk901iVVuc=";
   };
   npmConfigHook = pnpmCacheConfigHook;
 

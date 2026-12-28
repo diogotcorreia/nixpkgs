@@ -73,7 +73,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       src
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-f1b4ioUuVvpfGGYxUE9dxy4vmH50r74gTFf0+lDdryY=";
   };
 
   cargoRoot = "src-tauri";

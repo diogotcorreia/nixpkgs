@@ -50,7 +50,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       patches
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-8m010au+KJl1YV7MPqfUf6If/lR/iFZM1cnneaiUSOI=";
   };
 
   cargoHash = "sha256-UH1JP2HBQ5RetdJRpWlIXU7Oui+Zm4uTxQqMDVAlFo4=";

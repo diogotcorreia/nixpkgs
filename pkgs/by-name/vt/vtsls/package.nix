@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
       version
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-7cOHpWLKn2qLNmW6c9yBbMR6RYdFan7WiCVyLuwUuYU=";
   };
 
   # Patches to get submodule sha from file instead of 'git submodule status'

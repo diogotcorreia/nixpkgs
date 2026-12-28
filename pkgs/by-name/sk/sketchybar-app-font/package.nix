@@ -22,7 +22,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-GYeYZMnwxs0f33a7o8M9BoNem1OcUG7+5SeWiBer/x0=";
   };
 
   nativeBuildInputs = [

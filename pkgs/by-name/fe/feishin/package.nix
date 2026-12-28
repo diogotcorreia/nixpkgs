@@ -46,7 +46,7 @@ buildNpmPackage (finalAttrs: {
       src
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-lXpIt6opCatuwdeyBuo5QAwyXa9SZgoyqyXfIZCES04=";
   };
 
   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";

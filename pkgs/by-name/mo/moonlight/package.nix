@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
   mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-1w6wFcPdTxnsgctupXhvJIlE4y5Ov9jxJ9pVKXwNud4=";
   };
 
   env = {

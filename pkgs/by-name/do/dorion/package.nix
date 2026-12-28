@@ -52,7 +52,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-iHjvNK98151ah4rcN5+KN+rxHEYUPtXTweHhsA27eyc=";
   };
 
   # CMake (webkit extension, Linux only)

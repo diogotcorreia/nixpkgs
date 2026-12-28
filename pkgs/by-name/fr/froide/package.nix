@@ -136,7 +136,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
       src
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-QY+/KCAsFqaNzE0hod0pArfmxtstaHNg9zuofo7Ecl0=";
   };
 
   postBuild = ''

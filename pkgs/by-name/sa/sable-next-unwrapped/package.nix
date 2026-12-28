@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
   mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-JzHrtPIbhlx2EgNBWR5i8XC3ZcKmdDPnxEMH930+o44=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {

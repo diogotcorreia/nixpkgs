@@ -29,7 +29,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       sourceRoot
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-4+ftLb/cWFYkb+dZghfXOXhjeosMFkC559ktQwOMx60=";
   };
 
   strictDeps = true;

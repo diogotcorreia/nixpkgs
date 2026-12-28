@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-TsMBCtuB1dbQFrUJSpa/TzJonQCD+y39fll/JjvKCE8=";
   };
 
   cargoRoot = "src-tauri";

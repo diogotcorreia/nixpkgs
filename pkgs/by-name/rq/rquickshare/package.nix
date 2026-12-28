@@ -55,7 +55,7 @@ rustPlatform.buildRustPackage rec {
       ;
     postPatch = "cd ${pnpmRoot}";
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-AKAvelNhoFxBnJuZGUe++z4kcrJf9jo96+l7P9IQUXM=";
   };
 
   cargoRoot = "app/main/src-tauri";

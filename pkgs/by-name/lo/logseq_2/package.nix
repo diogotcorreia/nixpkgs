@@ -56,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
     pname = "${finalAttrs.pname}-${finalAttrs.version}";
     inherit (finalAttrs) src patches;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-EcpR77OXht4yI3GOMelPM0qSbuFzZbVyEJjAWYnX02Y=";
   };
 
   cliPnpmDeps = fetchPnpmCache {
@@ -66,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
     postPatch = "cd cli";
     pnpmInstallFlags = [ "--ignore-workspace" ];
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-EcpR77OXht4yI3GOMelPM0qSbuFzZbVyEJjAWYnX02Y=";
   };
 
   resourcesPnpmDeps = fetchPnpmCache {
@@ -76,7 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
     postPatch = "cd resources";
     pnpmInstallFlags = [ "--ignore-workspace" ];
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-EcpR77OXht4yI3GOMelPM0qSbuFzZbVyEJjAWYnX02Y=";
   };
 
   clojureHome = stdenv.mkDerivation {

@@ -86,7 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     nativeBuildInputs = [ git ];
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-/1BfmLNNy8FkW6WUP0boz7LShpj7lfdkMDaY8r/1voE=";
   };
 
   nativeBuildInputs = [

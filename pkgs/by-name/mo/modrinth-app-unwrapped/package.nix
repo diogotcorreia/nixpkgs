@@ -86,6 +86,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-m0/zDT4JJwJCHUHOMpRTnH+B2d/ECQua0JdBbSLsZB0=";
 
   mitmCache = symlinkJoin {
+    name = "mitm-cache";
     paths = [
       (gradle.fetchDeps {
         inherit (finalAttrs) pname;
@@ -96,7 +97,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
         inherit (finalAttrs) pname version src;
 
-        hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+        hash = "sha256-0yRw89tFk/SbDKGZZ8qfFNsvUIftRxxPZhcuLRCCPeU=";
       })
     ];
   };

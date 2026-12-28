@@ -119,7 +119,7 @@ stdenv.mkDerivation (finalAttrs: {
       sourceRoot
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-RUh8qac0/wxQLUpcQ0mPVuKJDV0OVZgoHGDte+J98po=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/app";

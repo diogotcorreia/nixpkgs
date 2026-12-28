@@ -50,7 +50,7 @@ buildGoModule (finalAttrs: {
       src
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-vlysbLIuJlkilRrpIGvOk9LkS5LwU60JOxxcyy3Nbz0=";
   };
 
   vendorHash = "sha256-aRQJMUAIVqo3KTiG93inQYAdO07SgVUfAQvKXFYQoMU=";

@@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     postPatch = relaxNodeVersion;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-BOWq6MfvqsCeJGLgZPTT1wh3HilJTCkjl10BItv2qik=";
   };
 
   nativeBuildInputs = [

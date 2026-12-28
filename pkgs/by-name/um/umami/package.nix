@@ -131,7 +131,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       src
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-SB51PrBNLLmWMcWjdd5NJfSm4yjupIALmM7wYzjowG0=";
   };
 
   env.NODE_ENV = "production";

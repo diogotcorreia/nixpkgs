@@ -57,7 +57,7 @@ let
     mitmCache = fetchPnpmCache {
       inherit (finalAttrs) pname version src;
 
-      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+      hash = "sha256-cX9Jtc+PyKGR8ZP2aocn9bejASfkc4nt+pMRmGYiaEQ=";
     };
 
     preBuild = ''
@@ -146,7 +146,7 @@ stdenv.mkDerivation (finalAttrs: {
       version
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-cX9Jtc+PyKGR8ZP2aocn9bejASfkc4nt+pMRmGYiaEQ=";
   };
 
   buildPhase = ''

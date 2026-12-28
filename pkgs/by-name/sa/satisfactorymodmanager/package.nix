@@ -61,7 +61,7 @@ buildGoModule rec {
         ;
       sourceRoot = "${src.name}/frontend";
 
-      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+      hash = "sha256-bh4vJoELwTdkUkbHLI2+Z2nBmgCuOlTx+QPlvVr11Uw=";
     };
 
     pnpmRoot = "frontend";

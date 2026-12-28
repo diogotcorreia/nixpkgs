@@ -171,7 +171,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       ;
 
     sourceRoot = "source";
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-Eix0d1ltKjO9s5o1YK28LEroQuztwfFSiguxqMjUW5U=";
   };
 
   patches = [

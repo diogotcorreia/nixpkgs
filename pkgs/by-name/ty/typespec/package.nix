@@ -44,7 +44,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       postPatch
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-r28tYkXw1ZYSYoIfu+1KkDtnslvgROkQfUHkZ6OIZJM=";
   };
 
   postPatch = ''

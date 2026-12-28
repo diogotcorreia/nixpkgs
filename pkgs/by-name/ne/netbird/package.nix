@@ -125,7 +125,7 @@ buildGoModule (finalAttrs: {
 
     sourceRoot = "${finalAttrs.src.name}/client/ui/frontend";
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-rVu0aoqs6K0kphCbxl4nlR4/29JeUiTSBsUWbLIdtqw=";
   };
 
   preBuild = lib.optionalString (componentName == "ui") ''

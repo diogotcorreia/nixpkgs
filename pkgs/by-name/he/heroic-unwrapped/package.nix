@@ -66,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
       src
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-j3KOgi40Mqct/luCVFcEvGpzbPHatY4rMeeDl0zuIxQ=";
   };
 
   patches = [

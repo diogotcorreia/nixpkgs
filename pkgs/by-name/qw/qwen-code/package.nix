@@ -87,7 +87,7 @@ buildNpmPackage (finalAttrs: {
       src
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-mMKU+KbP+AQWJ/KmsloX/XNcwFV0YvPSFI4SnzzVn5c=";
   };
   npmConfigHook = pnpmCacheConfigHook;
   dontNpmPrune = true;

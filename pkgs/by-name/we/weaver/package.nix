@@ -35,7 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     inherit (finalAttrs) pname version src;
     sourceRoot = "${finalAttrs.src.name}/ui";
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-ADa0XPUx/JuqxQQLXdqPXoprX7nI8CzBks5kPsTSnDs=";
   };
   pnpmRoot = "ui";
 

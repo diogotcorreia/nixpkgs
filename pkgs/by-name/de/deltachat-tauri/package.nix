@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-A49xvUqt0Y+XHzJK8dxLCc+D2qA20AKkdC2veOhQgP4=";
   };
 
   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''

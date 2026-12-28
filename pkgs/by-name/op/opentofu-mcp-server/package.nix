@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
   mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-+r58Afd4c/dfIlNNzN5pExKWKBFO/bJ+d8cAc6CvM2w=";
   };
 
   nativeBuildInputs = [

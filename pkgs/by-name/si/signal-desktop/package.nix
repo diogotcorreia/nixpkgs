@@ -87,7 +87,7 @@ let
         pnpm config set fetch-timeout 300000
       '';
 
-      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+      hash = "sha256-4RdtASKBHi6+UX6oNkRea5QSQU5pNE+z8xC/ufjIzb4=";
     };
 
     nativeBuildInputs = [
@@ -190,7 +190,7 @@ stdenv.mkDerivation (finalAttrs: {
       pnpm config set fetch-timeout 300000
     '';
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-4RdtASKBHi6+UX6oNkRea5QSQU5pNE+z8xC/ufjIzb4=";
   };
 
   env = {

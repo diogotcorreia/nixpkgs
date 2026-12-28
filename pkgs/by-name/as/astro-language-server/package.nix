@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     # pnpm 11 stores state in a SQLite binary, fetcherVersion = 4 dumps it to a deterministic SQL text file
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-B0e/sQkuOB7ETIknK3jc2XdBeJAjxzhnnaRCMjgKDUQ=";
   };
 
   nativeBuildInputs = [

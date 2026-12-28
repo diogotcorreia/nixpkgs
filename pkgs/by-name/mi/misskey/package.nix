@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
       src
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-IecTFnX9Q7FzDKc8hvUwqrpsv2F2mmpiEisn/ctUunc=";
   };
 
   # config.verify-deps-before-run during build time

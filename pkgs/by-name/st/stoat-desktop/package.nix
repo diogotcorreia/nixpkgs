@@ -81,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
       src
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-84q+Tl936DgLaLUsS0vQromPCM/yD3QWoh5c6v3z3Kw=";
   };
 
   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";

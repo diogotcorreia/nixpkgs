@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
       pnpmInstallFlags
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-LlgR+R6v51r8Lbk5pn6DJ/X1zh3cLKmBoGgE3J6gtik=";
   };
 
   __structuredAttrs = true;

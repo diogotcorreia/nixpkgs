@@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
       sourceRoot
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-ASYTofBM0vVRioiy1wecK/Hi1WRQcC2u54m1Xk/Sj/w=";
   };
 
   buildPhase = ''

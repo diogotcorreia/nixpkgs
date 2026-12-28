@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
   mitmCache = fetchPnpmCache {
     inherit (finalAttrs) src pname version;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-XcwmqFcn5DkGEbiucIj7tmHZPbxV1oOFBi+MixhrTUw=";
   };
 
   cargoRoot = ".";

@@ -37,7 +37,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       pnpmWorkspaces
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-ocG+y+Bxy00NqRZCKuPz9UJCAX/hkPnmTnUvFXgRkHI=";
   };
 
   __structuredAttrs = true;

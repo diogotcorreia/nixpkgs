@@ -67,7 +67,7 @@ buildNpmPackage (finalAttrs: {
   mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-BIZ1/7XvQ96QlNJvnEKRsDc7zb9q28pbBTqx7NDpmWM=";
   };
 
   nativeBuildInputs = [

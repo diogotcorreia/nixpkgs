@@ -45,7 +45,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       patches
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-pqkp4zhLNHWec9pIrn4TvJdFcAydXswYD+yIEs/9zMY=";
   };
 
   pnpmRoot = "frontend";

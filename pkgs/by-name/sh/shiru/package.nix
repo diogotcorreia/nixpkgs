@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
       cd electron
     '';
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-q/SVbWTvwSV/9PeTGxB6kuPmzhL0lp0kJvUkZp1VPPc=";
   };
 
   buildPhase = ''

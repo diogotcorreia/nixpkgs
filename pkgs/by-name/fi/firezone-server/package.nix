@@ -37,7 +37,7 @@ beam27Packages.mixRelease rec {
 
     src = "${src}/apps/web/assets";
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-WG4W8JTbTFMfppXXKz6opYcD22fucomwYieFA3XLIkw=";
   };
   pnpmRoot = "apps/web/assets";
 

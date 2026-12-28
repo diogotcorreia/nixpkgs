@@ -46,7 +46,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
     inherit (finalAttrs) pname version src;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-LsZDiOaib3P4MpHr5T++oF1FrhTavPE7D1L9jO0DLgU=";
   };
 
   nativeBuildInputs = [
