@@ -21,7 +21,7 @@ buildNpmPackage (finalAttrs: {
 
   nativeBuildInputs = [ pnpm_10 ];
   npmConfigHook = pnpmCacheConfigHook;
-  npmDeps = finalAttrs.pnpmDeps;
+  npmDeps = null;
   dontNpmPrune = true;
   mitmCache = fetchPnpmCache {
     inherit (finalAttrs)

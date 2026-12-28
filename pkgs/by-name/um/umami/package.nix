@@ -79,10 +79,9 @@ let
             tag = finalAttrs.version;
             hash = "sha256-hqYjtgr6fAGg44PkEy5XsnMmTrvoQ/JQWySEdCNu5oA=";
           };
-          mitmCache = prevAttrs.pnpmDeps.override {
-            inherit (finalAttrs) src version;
-            fetcherVersion = 4;
-            hash = "sha256-N7dbJ064+vFRjvCmpz5Fr5Xk3egVXxQo1LDILwgBeGo=";
+          mitmCache = fetchPnpmCache {
+            inherit (finalAttrs) pname src;
+            hash = "sha256-Z3lxsdimUgJkOS9SBdySUNZ7MwGYwJvzV+4tMeshAZo=";
           };
         }
       );

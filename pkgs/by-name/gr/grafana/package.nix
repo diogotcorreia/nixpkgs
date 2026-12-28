@@ -53,18 +53,14 @@ buildGo127Module (finalAttrs: {
   };
 
   # Since this is not a dependency attribute the buildPackages has to be specified.
-  mitmCache = buildPackages.fetchPnpmDeps {
+  mitmCache = buildPackages.fetchPnpmCache {
     inherit (finalAttrs)
       pname
       version
       src
       ;
-    pnpm = pnpm_12;
-    fetcherVersion = 4;
-    hash = "sha256-0fj/ZJSZiwkwnWzEmYb963seqyyBbSERd/N2c0foJIk=";
+    hash = "";
   };
-
-  disallowedRequisites = [ finalAttrs.pnpmDeps ];
 
   vendorHash = "sha256-uRUvRxNArdcOJnhR+bVwetCZsy0RFY7qnGjW0iZi6JU=";
 

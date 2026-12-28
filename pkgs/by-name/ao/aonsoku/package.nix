@@ -46,8 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
     copyDesktopItems
   ];
 
-  buildInputs = [ finalAttrs.pnpmDeps ];
-
   desktopItems = [
     (makeDesktopItem {
       name = "aonsoku";

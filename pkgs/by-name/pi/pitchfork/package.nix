@@ -21,10 +21,9 @@ rustPlatform.buildRustPackage (
   let
     webui = stdenv.mkDerivation {
       pname = "${finalAttrs.pname}-webui";
-      inherit (finalAttrs) version src;
+      inherit (finalAttrs) version src mitmCache;
 
       sourceRoot = "${finalAttrs.src.name}/ui";
-      mitmCache = finalAttrs.pnpmDeps;
 
       nativeBuildInputs = [
         nodejs
