@@ -37,6 +37,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "dorion";
   version = "6.13.2";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "SpikeHD";
     repo = "Dorion";

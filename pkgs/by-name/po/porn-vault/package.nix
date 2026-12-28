@@ -24,6 +24,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "porn-vault";
   version = "0.40.7";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitLab {
     owner = "porn-vault";
     repo = "porn-vault";

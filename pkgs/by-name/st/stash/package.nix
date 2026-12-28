@@ -14,6 +14,8 @@
 buildGoModule (finalAttrs: {
   pname = "stash";
   version = "0.32.1";
+
+  __structuredAttrs = true;
   appDate = "2026-12-13 02:38:51";
   gitHash = "297623e8";
 

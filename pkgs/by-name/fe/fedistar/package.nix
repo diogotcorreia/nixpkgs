@@ -23,6 +23,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "fedistar";
   version = "1.13.3";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "h3poteto";
     repo = "fedistar";

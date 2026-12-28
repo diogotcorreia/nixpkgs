@@ -25,6 +25,8 @@ in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sftool-gui";
   version = "1.1.4-unstable-2026-04-16";
+
+  __structuredAttrs = true;
   src = fetchFromGitHub {
     owner = "OpenSiFli";
     repo = "sftool-gui";

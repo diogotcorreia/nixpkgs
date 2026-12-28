@@ -30,6 +30,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "pawn-appetit";
   version = "0.13.1";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "Pawn-Appetit";
     repo = "pawn-appetit";

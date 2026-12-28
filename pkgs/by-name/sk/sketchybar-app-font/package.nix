@@ -12,6 +12,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "sketchybar-app-font";
   version = "3.0.54";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "kvndrsslr";
     repo = "sketchybar-app-font";

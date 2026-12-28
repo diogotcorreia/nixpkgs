@@ -30,6 +30,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "en-croissant";
   version = "0.15.1";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "franciscoBSalgueiro";
     repo = "en-croissant";

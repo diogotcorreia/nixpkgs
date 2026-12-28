@@ -18,6 +18,8 @@ buildGoModule (
   {
     pname = "fmd-server";
     version = "0.17.1";
+
+    __structuredAttrs = true;
     src = fetchFromGitLab {
       owner = "fmd-foss";
       repo = "fmd-server";

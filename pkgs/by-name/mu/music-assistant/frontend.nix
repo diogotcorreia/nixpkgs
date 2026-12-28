@@ -33,8 +33,7 @@ buildPythonPackage (finalAttrs: {
 
   mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-Rh47HAI/h4H/TMd4IJHItJiXG2KKcqnSgcy4osHRPJs=";
   };
 
   build-system = [ setuptools ];

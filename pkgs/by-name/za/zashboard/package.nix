@@ -14,6 +14,8 @@ buildNpmPackage (finalAttrs: {
   pname = "zashboard";
   version = "3.30.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "Zephyruso";
     repo = "zashboard";

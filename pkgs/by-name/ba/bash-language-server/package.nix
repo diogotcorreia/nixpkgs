@@ -14,6 +14,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "bash-language-server";
   version = "5.8.1";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "bash-lsp";
     repo = "bash-language-server";

@@ -57,6 +57,8 @@ let
     pname = "opencloud-web";
     version = webVersion;
 
+    __structuredAttrs = true;
+
     src = fetchFromGitHub {
       owner = "opencloud-eu";
       repo = "web";

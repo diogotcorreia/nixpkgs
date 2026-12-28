@@ -15,6 +15,8 @@ stdenvNoCC.mkDerivation rec {
   pname = "homer";
   version = "26.12.1";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "bastienwirtz";
     repo = "homer";

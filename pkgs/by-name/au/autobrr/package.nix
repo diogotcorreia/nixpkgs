@@ -20,6 +20,8 @@ buildGoModule (finalAttrs: {
   pname = "autobrr";
   version = "1.94.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "autobrr";
     repo = "autobrr";

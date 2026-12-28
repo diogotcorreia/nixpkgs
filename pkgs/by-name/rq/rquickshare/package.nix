@@ -26,6 +26,8 @@ rustPlatform.buildRustPackage rec {
   pname = "rquickshare";
   version = "0.11.5";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "Martichou";
     repo = "rquickshare";

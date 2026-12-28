@@ -38,6 +38,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "modrinth-app-unwrapped";
   version = "0.25.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "modrinth";
     repo = "code";

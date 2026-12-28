@@ -23,6 +23,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "quantframe";
   version = "1.6.28";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "Kenya-DK";
     repo = "quantframe-react";

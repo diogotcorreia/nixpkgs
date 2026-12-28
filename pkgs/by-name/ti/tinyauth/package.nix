@@ -16,6 +16,8 @@ buildGoModule (finalAttrs: {
   pname = "tinyauth";
   version = "5.2.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "tinyauthapp";
     repo = "tinyauth";

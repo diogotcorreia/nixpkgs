@@ -22,6 +22,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "weaver";
   version = "0.28.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "open-telemetry";
     repo = "weaver";

@@ -19,6 +19,8 @@ in
 buildGoModule (finalAttrs: {
   pname = "qui";
   version = "1.40.0";
+
+  __structuredAttrs = true;
   src = fetchFromGitHub {
     owner = "autobrr";
     repo = "qui";

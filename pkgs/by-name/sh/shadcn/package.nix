@@ -14,6 +14,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "shadcn";
   version = "4.11.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "shadcn-ui";
     repo = "ui";

@@ -20,6 +20,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "webeep-sync";
   version = "1.0.3-unstable-2026-03-24";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "toto04";
     repo = "webeep-sync";

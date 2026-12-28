@@ -16,6 +16,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "lemmy-ui";
   version = "0.19.22";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "LemmyNet";
     repo = "lemmy-ui";

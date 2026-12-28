@@ -24,6 +24,8 @@ buildGo127Module (finalAttrs: {
   pname = "gitea";
   version = "28.5.0";
 
+  __structuredAttrs = true;
+
   outputs = [
     "out"
     "data"

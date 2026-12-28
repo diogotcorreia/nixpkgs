@@ -30,6 +30,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "chiri";
   version = "1.0.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "chiriapp";
     repo = "chiri";

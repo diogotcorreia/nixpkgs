@@ -26,6 +26,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "matrix-authentication-service";
   version = "1.31.1";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "element-hq";
     repo = "matrix-authentication-service";

@@ -30,6 +30,8 @@ buildGo127Module (finalAttrs: {
   pname = "grafana";
   version = "13.4.1";
 
+  __structuredAttrs = true;
+
   subPackages = [
     "pkg/cmd/grafana"
   ];

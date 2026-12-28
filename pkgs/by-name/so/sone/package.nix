@@ -28,6 +28,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sone";
   version = "0.24.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "lullabyX";
     repo = "sone";

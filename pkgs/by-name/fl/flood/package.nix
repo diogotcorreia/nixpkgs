@@ -12,6 +12,8 @@ buildNpmPackage (finalAttrs: {
   pname = "flood";
   version = "4.15.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "jesec";
     repo = "flood";

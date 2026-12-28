@@ -13,6 +13,8 @@ buildGoModule (finalAttrs: {
   pname = "pgrok";
   version = "1.8.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "pgrok";
     repo = "pgrok";

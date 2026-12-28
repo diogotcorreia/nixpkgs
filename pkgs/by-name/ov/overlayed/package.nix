@@ -21,6 +21,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "overlayed";
   version = "0.6.2";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "overlayeddev";
     repo = "overlayed";

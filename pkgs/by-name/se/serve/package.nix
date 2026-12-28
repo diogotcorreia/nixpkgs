@@ -10,6 +10,8 @@ buildNpmPackage (finalAttrs: {
   pname = "serve";
   version = "14.2.6";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "vercel";
     repo = "serve";

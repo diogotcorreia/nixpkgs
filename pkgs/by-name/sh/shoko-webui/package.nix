@@ -16,6 +16,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "shoko-webui";
   version = "2.5.9";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "ShokoAnime";
     repo = "Shoko-WebUI";

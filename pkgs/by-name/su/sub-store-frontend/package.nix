@@ -16,6 +16,8 @@ buildNpmPackage (finalAttrs: {
   pname = "sub-store-frontend";
   version = "2.34.6";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "sub-store-org";
     repo = "Sub-Store-Front-End";

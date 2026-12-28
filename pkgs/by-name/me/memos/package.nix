@@ -15,6 +15,8 @@ in
 buildGo127Module (finalAttrs: {
   pname = "memos";
   version = "0.31.0";
+
+  __structuredAttrs = true;
   src = fetchFromGitHub {
     owner = "usememos";
     repo = "memos";

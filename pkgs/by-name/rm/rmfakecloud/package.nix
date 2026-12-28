@@ -13,6 +13,8 @@ buildGoModule rec {
   pname = "rmfakecloud";
   version = "0.0.32";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "ddvk";
     repo = "rmfakecloud";

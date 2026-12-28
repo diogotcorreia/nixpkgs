@@ -44,6 +44,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gale";
   version = "1.24.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "Kesomannen";
     repo = "gale";

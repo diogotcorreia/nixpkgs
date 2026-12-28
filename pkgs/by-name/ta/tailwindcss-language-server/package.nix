@@ -12,6 +12,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "tailwindcss-language-server";
   version = "0.16.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "tailwindlabs";
     repo = "tailwindcss-intellisense";

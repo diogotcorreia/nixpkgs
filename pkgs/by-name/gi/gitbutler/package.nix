@@ -37,6 +37,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gitbutler";
   version = "0.22.3";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "gitbutlerapp";
     repo = "gitbutler";

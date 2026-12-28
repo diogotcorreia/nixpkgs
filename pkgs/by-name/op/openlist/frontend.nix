@@ -14,6 +14,8 @@ buildNpmPackage (finalAttrs: {
   pname = "openlist-frontend";
   version = "4.2.10";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "OpenListTeam";
     repo = "OpenList-Frontend";

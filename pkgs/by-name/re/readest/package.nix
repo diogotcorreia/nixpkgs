@@ -29,6 +29,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "readest";
   version = "0.12.26";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "readest";
     repo = "readest";

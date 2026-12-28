@@ -16,6 +16,8 @@ buildGoModule (finalAttrs: {
   pname = "syncyomi";
   version = "1.9.1";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "syncyomi";
     repo = "syncyomi";

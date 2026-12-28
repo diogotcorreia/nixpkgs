@@ -18,6 +18,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "emmet-language-server";
   version = "2.8.1";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "olrtg";
     repo = "emmet-language-server";

@@ -21,6 +21,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "agent-browser";
   version = "0.41.1";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "vercel-labs";
     repo = "agent-browser";

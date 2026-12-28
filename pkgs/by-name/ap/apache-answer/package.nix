@@ -15,6 +15,8 @@ buildGoModule (finalAttrs: {
   pname = "apache-answer";
   version = "1.7.1";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "apache";
     repo = "answer";

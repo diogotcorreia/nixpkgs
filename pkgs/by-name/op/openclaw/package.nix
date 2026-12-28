@@ -20,6 +20,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "openclaw";
   version = version;
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "openclaw";
     repo = "openclaw";

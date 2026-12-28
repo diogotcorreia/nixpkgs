@@ -15,6 +15,8 @@ buildNpmPackage (finalAttrs: {
   pname = "nezha-theme-user";
   version = "2.7.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "hamster1963";
     repo = "nezha-dash-v2";

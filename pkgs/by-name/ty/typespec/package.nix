@@ -20,6 +20,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "typespec";
   version = "1.4.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "microsoft";
     repo = "typespec";

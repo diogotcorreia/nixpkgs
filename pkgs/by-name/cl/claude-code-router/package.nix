@@ -16,6 +16,8 @@ buildNpmPackage (finalAttrs: {
   pname = "claude-code-router";
   version = "2.0.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "musistudio";
     repo = "claude-code-router";

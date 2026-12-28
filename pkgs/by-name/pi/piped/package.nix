@@ -14,6 +14,8 @@ buildNpmPackage rec {
   pname = "piped";
   version = "0-unstable-2026-09-11";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "TeamPiped";
     repo = "piped";

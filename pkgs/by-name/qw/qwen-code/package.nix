@@ -72,6 +72,8 @@ buildNpmPackage (finalAttrs: {
   pname = "qwen-code";
   version = "0.30.6";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "QwenLM";
     repo = "qwen-code";

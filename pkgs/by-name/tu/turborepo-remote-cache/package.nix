@@ -15,6 +15,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "turborepo-remote-cache";
   version = "3.0.5";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "ducktors";
     repo = "turborepo-remote-cache";
