@@ -72,7 +72,7 @@ buildGoModule (finalAttrs: {
           sourceRoot
           ;
 
-        hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+        hash = "sha256-hNVN9Z8OBvWhD0RsD752iaP6OYfHLoHDe1fDi+MyK74=";
       };
 
       nativeBuildInputs = [

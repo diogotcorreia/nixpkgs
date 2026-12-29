@@ -32,7 +32,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       sourceRoot
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-te83ee6ESGcKzeAijdnjf5WKsPv0IpcS0rvwXpj/lCU=";
   };
 
   postConfigure = ''

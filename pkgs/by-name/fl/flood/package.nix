@@ -32,7 +32,7 @@ buildNpmPackage (finalAttrs: {
       src
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-cxRaXNpWNpWBkbQjjPwksvTx+B766PF2XXLIq7c8qFg=";
   };
 
   passthru = {

@@ -106,7 +106,7 @@ let
         patches
         ;
 
-      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+      hash = "sha256-rIwfQbf37vhln+DI6z4yg+v1U1uscVzr3u4m/vRqOak=";
     };
 
     buildPhase = ''

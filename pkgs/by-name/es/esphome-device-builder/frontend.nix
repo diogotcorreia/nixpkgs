@@ -27,7 +27,7 @@ buildPythonPackage (finalAttrs: {
   mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname src;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-MqOYPQYCWKG+c79TpyVB3410D8GZL/9GWAO94nEOhbA=";
   };
 
   nativeBuildInputs = [

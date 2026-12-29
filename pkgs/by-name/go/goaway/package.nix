@@ -32,7 +32,7 @@ let
 
       sourceRoot = "${finalAttrs.src.name}/client";
 
-      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+      hash = "sha256-K7oy0rKsck21yWjObuhgQkuvNsWuwY+RidHuJ9kuB9I=";
     };
 
     pnpmRoot = "client";

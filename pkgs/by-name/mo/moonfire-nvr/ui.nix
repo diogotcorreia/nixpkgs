@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     sourceRoot = "${finalAttrs.src.name}/ui";
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-G6sJ8SUvG8QtaTWmuKccjsIB0aJnHg0jlmA25k9M9Xw=";
   };
 
   buildPhase = ''

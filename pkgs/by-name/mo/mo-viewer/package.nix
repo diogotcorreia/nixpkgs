@@ -51,7 +51,7 @@ buildGoModule (finalAttrs: {
       inherit (finalFrontendAttrs) pname version src;
       sourceRoot = "${finalFrontendAttrs.src.name}/internal/frontend";
 
-      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+      hash = "sha256-RRBTxSDnqme4thf5IDpGxoj1F1m+VQ/hbM5X7yAJvO0=";
     };
 
     nativeBuildInputs = [

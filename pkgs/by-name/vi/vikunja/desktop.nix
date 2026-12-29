@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
       sourceRoot
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-ibGgF5Cu9qLbFThKzQxIMg3Lpu0Q0jOghejIsrZG3AE=";
   };
 
   env = {

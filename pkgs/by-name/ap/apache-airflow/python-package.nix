@@ -116,7 +116,7 @@ buildPythonPackage (
 
         sourceRoot = uiAttrs.sourceRoot;
 
-        hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+        hash = "sha256-++gLisRFQkeUQqhRZwfESe+sYvrCOfv/1F8RDN4We64=";
       };
 
       buildPhase = ''
@@ -149,7 +149,7 @@ buildPythonPackage (
 
         sourceRoot = simpleUiAttrs.sourceRoot;
 
-        hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+        hash = "sha256-/I63tizc1+EjHb2bg0v9xfhh4ybDChEzd3UNxhwe+6k=";
       };
 
       buildPhase = ''

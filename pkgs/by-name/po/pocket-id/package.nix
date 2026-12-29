@@ -76,7 +76,7 @@ buildGoModule (finalAttrs: {
     mitmCache = fetchPnpmCache {
       inherit (finalAttrs) pname version src;
 
-      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+      hash = "sha256-GlxdE+mfX5qz/WNrfQpm65md0u/l3pTcVDW/V0PDjhw=";
     };
 
     env.BUILD_OUTPUT_PATH = "dist";

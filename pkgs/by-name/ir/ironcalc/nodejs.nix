@@ -26,7 +26,7 @@ stdenv.mkDerivation {
   mitmCache = fetchPnpmCache {
     inherit (ironcalc) src;
     pname = "ironcalc-nodejs";
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-yqDh9j0W6u0UdpXv/Mb5OsrJFbdH2s/oRMusNMm1VF4=";
 
     preInstall = ''
       cd bindings/nodejs

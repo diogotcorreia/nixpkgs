@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
       ;
     # This may be different than pkgs.pnpm
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-h0OX94UIwFDIJ+FyRbV1MfhLvKZ4/H190tStPM7amz8=";
   };
 
   postPatch = ''

@@ -33,12 +33,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
-
-    # Fetch-only: hardlink instead of upstream's clone-or-copy, which copies every
-    # platform's packages and needs >18G of scratch space. Store output is unchanged.
-    pnpmInstallFlags = [ "--package-import-method=hardlink" ];
     hash = "sha256-kd4W7o0fX3RrcWU+NSCnlfhBY0oHbNUlcj9cztZznm8=";
   };
+
+  # Fetch-only: hardlink instead of upstream's clone-or-copy, which copies every
+  # platform's packages and needs >18G of scratch space. Store output is unchanged.
+  pnpmInstallFlags = [ "--package-import-method=hardlink" ];
 
   buildInputs = [ rolldown ];
 

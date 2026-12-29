@@ -1,0 +1,16 @@
+language: Nix
+rule:
+  kind: apply_expression
+  all:
+    - has:
+        field: function
+        pattern:
+          context: fetchPnpmCache
+          selector: variable_expression
+    - has:
+        field: argument
+        has:
+          stopBy: end
+          pattern:
+            context: '{ hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="; }'
+            selector: binding

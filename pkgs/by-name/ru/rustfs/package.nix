@@ -35,7 +35,7 @@ let
     mitmCache = fetchPnpmCache {
       inherit (finalAttrs) pname version src;
 
-      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+      hash = "sha256-7JhCmK0TUsNzUbfzQRq1tRnxK1zU/BhjzLV6/ybxjl4=";
     };
 
     nativeBuildInputs = [

@@ -44,7 +44,7 @@ let
 
       src = "${src}/rust/gui-client";
 
-      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+      hash = "sha256-K0gOUt0P3+23unZ6pZrPVctOQNXQZX7rdluJP9bcSCM=";
     };
     pnpmRoot = "rust/gui-client";
 

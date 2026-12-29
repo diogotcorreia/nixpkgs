@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
     inherit (finalAttrs) pname version src;
     # may be different than top-level pnpm
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-7cY7PRoDGLRbFpN69IV0i+f/mFehAPYymlgJx1OVYeg=";
   };
 
   cargoRoot = "deps/extension";

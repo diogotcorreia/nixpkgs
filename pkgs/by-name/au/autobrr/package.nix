@@ -81,7 +81,7 @@ buildGoModule (finalAttrs: {
           sourceRoot
           ;
 
-        hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+        hash = "sha256-9xnTu/u01RNcQxNMS2ZMcpMu3/5Joc9KPSVIZzW7M+4=";
       };
 
       installPhase = ''

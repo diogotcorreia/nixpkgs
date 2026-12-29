@@ -49,7 +49,7 @@ let
       inherit (finalAttrs) version src;
       sourceRoot = "${finalAttrs.src.name}/frontend";
 
-      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+      hash = "sha256-fzC1F2Voxg+FyeOpUuNkuQOg2u33iePzGAm3HbRoDVY=";
     };
 
     env = {

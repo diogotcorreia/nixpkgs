@@ -56,8 +56,6 @@ stdenv.mkDerivation (finalAttrs: {
       pname
       version
       src
-      patches
-      postPatch
       ;
 
     # let's just be safe and add these explicitly to nativeBuildInputs
@@ -67,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
       moreutils
     ];
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-admQ4WTFGcDHyOxg8GRADVWTbniO6B/y85jG0ojwuwo=";
   };
 
   nativeBuildInputs = [

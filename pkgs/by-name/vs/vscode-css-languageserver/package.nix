@@ -42,15 +42,8 @@ stdenv.mkDerivation (finalAttrs: {
   pnpmWorkspaces = [ "vscode-css-languageserver" ];
 
   mitmCache = fetchPnpmCache {
-    inherit (finalAttrs)
-      pname
-      version
-      src
-      postPatch
-      pnpmWorkspaces
-      ;
-
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    inherit (finalAttrs) pname version src;
+    hash = "sha256-qi4WFtcdzSwl7WNwT5OXhvcz1gqVpgq6RZuyPI8lF5g=";
   };
 
   __structuredAttrs = true;

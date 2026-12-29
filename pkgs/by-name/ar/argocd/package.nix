@@ -30,7 +30,7 @@ buildGoModule (finalAttrs: {
     mitmCache = fetchPnpmCache {
       inherit (uiAttrs) pname version src;
 
-      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+      hash = "sha256-zKEm7DLiaLmgfAwbd9r9CH9mAh+s5g3zdWo3C4FefyE=";
     };
 
     nativeBuildInputs = [

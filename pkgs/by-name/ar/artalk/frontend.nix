@@ -22,7 +22,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   mitmCache = fetchPnpmCache {
     inherit (finalAttrs) pname version src;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-jQR6PbtPIN4Pjn8Dmr3SY6NGq9XkvLG1v0XKCrHUaPs=";
   };
 
   # vite-plugin-checker spawns a chokidar watcher during the build, which on

@@ -71,7 +71,7 @@ buildGo127Module (finalAttrs: {
     mitmCache = fetchPnpmCache {
       inherit (finalFrontendAttrs) pname version src;
 
-      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+      hash = "sha256-c0ze41qk3UlX9iichkDwGeDb4B/3pDi0VjCAhr/0Hb4=";
     };
 
     nativeBuildInputs = [

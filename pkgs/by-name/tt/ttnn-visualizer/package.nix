@@ -36,7 +36,7 @@ let
     mitmCache = fetchPnpmCache {
       inherit (finalAttrs) src pname version;
 
-      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+      hash = "sha256-p6dkhORPi1RwGO4aO+yaIQXrLCsqDUE55p9V6+fqWNs=";
       postPatch = patchNodeEngine;
     };
 

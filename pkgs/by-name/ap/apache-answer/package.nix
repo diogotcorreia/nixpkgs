@@ -35,7 +35,7 @@ buildGoModule (finalAttrs: {
 
       sourceRoot = "${finalAttrs.src.name}/ui";
 
-      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+      hash = "sha256-M7ZnpSzpJqY8EZluZtbft1JIlgGBhZlNODOUbKhkwqE=";
     };
 
     nativeBuildInputs = [

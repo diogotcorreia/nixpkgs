@@ -62,7 +62,7 @@ let
 
       sourceRoot = "${finalAttrs.src.name}/webui";
 
-      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+      hash = "sha256-+WUknHWIM0G6U6VoVButY0WxHAK3xw2OTFHqJlAxNfY=";
     };
 
     postPatch = ''

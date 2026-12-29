@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage (
         pname = frontendPname;
         inherit (finalAttrs) version src;
 
-        hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+        hash = "sha256-XcwmqFcn5DkGEbiucIj7tmHZPbxV1oOFBi+MixhrTUw=";
       };
 
       nativeBuildInputs = [

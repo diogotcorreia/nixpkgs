@@ -36,10 +36,9 @@ stdenv.mkDerivation (finalAttrs: {
       pname
       version
       src
-      postPatch
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-adKNcF3weYRdGgATq7ajGN64LYN7M6NAi3hN4RJsK1o=";
   };
   # pnpm packageManager version in workers-sdk root package.json may not match nixpkgs
   postPatch = ''

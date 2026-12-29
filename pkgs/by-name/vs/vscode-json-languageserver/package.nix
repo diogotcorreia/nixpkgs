@@ -46,11 +46,8 @@ stdenv.mkDerivation (finalAttrs: {
       pname
       version
       src
-      postPatch
-      pnpmWorkspaces
       ;
-
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-qi4WFtcdzSwl7WNwT5OXhvcz1gqVpgq6RZuyPI8lF5g=";
   };
 
   __structuredAttrs = true;

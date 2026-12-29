@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
       sourceRoot
       ;
 
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-To3KXh7Hu5HCp0Q5hPk6RBEuhBr8J6LDzEGpB7IxCHU=";
   };
 
   nativeBuildInputs = [

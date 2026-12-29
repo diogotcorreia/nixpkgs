@@ -56,7 +56,7 @@ buildGoModule (finalAttrs: {
       inherit (finalAttrs) pname version src;
       sourceRoot = "${finalAttrs.src.name}/frontend";
 
-      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+      hash = "sha256-64kCOXUixGraEgvccfSeCwhpOm+Qv/G98J11xBMMOFY=";
     };
 
     pnpmRoot = "frontend";

@@ -97,7 +97,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
         pnpmWorkspaces = [ "dashboard" ];
 
-        hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+        hash = "sha256-3AM3+dkt6DpUugjpm6AAVf5VkdtZo1E8w0X+Xvy7kZs=";
       };
 
       pnpmWorkspaces = [ "dashboard" ];

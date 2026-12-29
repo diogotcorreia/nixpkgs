@@ -121,7 +121,7 @@ stdenv.mkDerivation (
         prePnpmInstall
         ;
 
-      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+      hash = "sha256-yNn9Rs/N/xy6zJyr8DTC9BKjuJpxLr1qBzj2bjrn3+E=";
     };
 
     # Don't let pnpm reinstall dependencies after the version update.

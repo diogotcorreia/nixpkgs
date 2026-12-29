@@ -45,7 +45,7 @@ let
         sourceRoot
         ;
 
-      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+      hash = "sha256-oaNaTPZyzlurYoVAv+rHAIUOxwHU2t+EFMyN/nM7NYY=";
     };
 
     buildPhase = ''

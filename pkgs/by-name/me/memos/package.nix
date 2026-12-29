@@ -32,7 +32,7 @@ buildGo127Module (finalAttrs: {
 
       sourceRoot = "${finalWebAttrs.src.name}/web";
 
-      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+      hash = "sha256-zv4Rt6QnbtzSEVxb7nSSjsHmDYE+7JD4MSp2lzIzeR4=";
     };
     pnpmRoot = "web";
     nativeBuildInputs = [

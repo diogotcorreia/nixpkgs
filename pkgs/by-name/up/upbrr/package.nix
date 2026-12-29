@@ -81,7 +81,7 @@ buildGo127Module (finalAttrs: {
           sourceRoot
           ;
 
-        hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+        hash = "sha256-T8eJkIbpvdtzb0Bwz4IYC8Qy5h8+3VfqFrQmaBte/nQ=";
       };
 
       pnpmBuildScript = "build:bundle";

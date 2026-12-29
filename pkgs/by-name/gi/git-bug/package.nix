@@ -41,7 +41,7 @@ buildGoModule (finalAttrs: {
 
       sourceRoot = "${finalAttrs.src.name}/webui";
 
-      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+      hash = "sha256-up8w7V8iZ0a2mg4jZiS4uf/7UAhvAVshEIlAcTAfsIc=";
     };
 
     nativeBuildInputs = [
